@@ -8,6 +8,9 @@ var SHOP_NAME = "Ronnie's Retro Bits";
 var PRODUCTS = [
   {
     id: "comcover",
+    platform: "commodore",
+    image: "images/comcover-64.jpg",
+    imageAlt: "ComCover 64 in classic breadbin beige, held in hand, with a rainbow badge",
     name: "ComCover 64",
     price: 37,
     summary: "Full enclosed protective cover for the C64 and the C64 Ultimate.",
@@ -28,6 +31,9 @@ var PRODUCTS = [
   },
   {
     id: "comcover-lite",
+    platform: "commodore",
+    image: "images/comcover-lite.jpg",
+    imageAlt: "ComCover Lite 64 in a transparent finish with rainbow function keys, held in hand",
     name: "ComCover Lite",
     price: 29,
     summary: "Keyboard-only protective cover for the C64.",
@@ -43,6 +49,9 @@ var PRODUCTS = [
   },
   {
     id: "comhub",
+    platform: "commodore",
+    image: "images/comhub-64.jpg",
+    imageAlt: "ComHub 64 USB hub styled as a 1541 disk drive, with a wooden USB stick on top",
     name: "ComHub 64 USB Hub",
     price: 32,
     summary: "Mini USB 2 hub, styled as a replica 1541 disk drive.",
@@ -60,6 +69,9 @@ var PRODUCTS = [
   },
   {
     id: "next-cover",
+    platform: "next",
+    image: "images/next-cover.jpg",
+    imageAlt: "ZX Spectrum Next covers in white and transparent purple, with rainbow stripe detailing",
     name: "ZX Spectrum Next Cover",
     price: 30,
     summary: "A cover for all versions of the Spectrum Next.",
@@ -77,6 +89,9 @@ var PRODUCTS = [
   },
   {
     id: "white-microdrive",
+    platform: "spectrum",
+    image: "images/white-microdrive.jpg",
+    imageAlt: "The White Microdrive with a rainbow stripe, a USB stick inserted, and its packaging box",
     name: "The White Microdrive",
     price: 35,
     summary: "Microdrive-style retro USB storage.",
@@ -90,6 +105,7 @@ var PRODUCTS = [
   },
   {
     id: "microdrive-2",
+    platform: "spectrum",
     name: "The Microdrive 2",
     price: 65,
     summary: "Retro Microdrive-style device.",
@@ -103,6 +119,7 @@ var PRODUCTS = [
   },
   {
     id: "the-tape",
+    platform: "spectrum",
     name: "The Tape",
     price: 22,
     summary: "Cassette-shaped 8GB USB drive.",
@@ -116,6 +133,7 @@ var PRODUCTS = [
   },
   {
     id: "rom-cartridge",
+    platform: "spectrum",
     name: "ROM Cartridge USB",
     price: 24,
     summary: "Cartridge-shaped 32GB USB drive.",
@@ -129,6 +147,9 @@ var PRODUCTS = [
   },
   {
     id: "comrack",
+    platform: "commodore",
+    image: "images/comrack.jpg",
+    imageAlt: "The ComRack in classic Commodore beige, loaded with original C64 game cassettes",
     name: "The ComRack",
     price: 27,
     summary: "A display rack to showcase your favourite original C64 games.",
@@ -142,6 +163,9 @@ var PRODUCTS = [
   },
   {
     id: "breadbin-magnet",
+    platform: "commodore",
+    image: "images/breadbin-magnet.jpg",
+    imageAlt: "Three mini Commodore 64 breadbin fridge magnets in beige, white and black",
     name: "Breadbin fridge magnet",
     price: 5,
     summary: "A breadbin fridge magnet.",
@@ -153,8 +177,89 @@ var PRODUCTS = [
     art: "magnet",
     printed: "3D-printed",
     swatch: "#e7d7b6"
+  },
+{
+    id: "comrack-expansion",
+    platform: "commodore",
+    comingSoon: true,
+    name: "ComRack Expansion",
+    summary: "Extra capacity for the ComRack.",
+    points: ["Adds space for more tapes and accessories"],
+    art: "rack",
+    printed: "3D-printed"
+  },
+  {
+    id: "specrack",
+    platform: "spectrum",
+    comingSoon: true,
+    name: "SpecRack",
+    summary: "A display rack for a ZX Spectrum setup.",
+    points: ["For showing original Spectrum games", "Sits with the machine"],
+    art: "rack",
+    printed: "3D-printed",
+    image: "images/specrack.jpg",
+    imageAlt: "A white SpecRack loaded with classic ZX Spectrum game cassettes, including Ant Attack and Jet Set Willy"
+  },
+  {
+    id: "specrack-expansion",
+    platform: "spectrum",
+    comingSoon: true,
+    name: "SpecRack Expansion",
+    summary: "Extra capacity for the SpecRack.",
+    points: ["Adds space for more tapes and accessories"],
+    art: "rack",
+    printed: "3D-printed"
+  },
+  {
+    id: "nexthub",
+    platform: "next",
+    comingSoon: true,
+    name: "NextHub",
+    summary: "A hub accessory for the ZX Spectrum Next.",
+    points: ["Styled to match the Spectrum Next", "Slide-out storage"],
+    art: "hub",
+    printed: "3D-printed",
+    image: "images/nexthub.jpg",
+    imageAlt: "The NextHub in purple with rainbow stripes"
+  },
+  {
+    id: "nextrack",
+    platform: "next",
+    comingSoon: true,
+    name: "NextRack",
+    summary: "A rack to organise and display a Spectrum Next setup.",
+    points: ["Holds ZX Spectrum Next game cassettes", "Sits with the machine"],
+    art: "rack",
+    printed: "3D-printed",
+    image: "images/nextrack.jpg",
+    imageAlt: "A black NextRack loaded with ZX Spectrum Next game cassettes"
+  },
+  {
+    id: "nextrack-expansion",
+    platform: "next",
+    comingSoon: true,
+    name: "NextRack Expansion",
+    summary: "Extra capacity for the NextRack.",
+    points: ["Adds cassette storage below the rack"],
+    art: "rack",
+    printed: "3D-printed",
+    image: "images/nextrack-expansion.jpg",
+    imageAlt: "NextRack expansion modules with cassette storage beneath a loaded rack"
+  },
+  {
+    id: "nextbox",
+    platform: "next",
+    comingSoon: true,
+    name: "NextBox",
+    summary: "A storage and transport box for the Spectrum Next and its accessories.",
+    points: ["Fits the machine and its accessories", "Rainbow detailing"],
+    art: "cart",
+    printed: "3D-printed",
+    image: "images/nextbox.jpg",
+    imageAlt: "A black NextBox storage box with rainbow detailing, beside a clear cassette case"
   }
 ];
+
 
 /** Extra names from the public HW3D retro computing page — coming soon, not priced here. */
 var HW3D_EXAMPLES = [
@@ -385,34 +490,53 @@ var FEATURED_BUNDLE = {
     );
   }
 
+  function mediaMarkup(product) {
+    if (product.image) {
+      return (
+        '<div class="photo">' +
+        '<img src="' + esc(product.image) + '" alt="' + esc(product.imageAlt || product.name) + '" width="1000" height="750" loading="lazy" decoding="async">' +
+        "</div>"
+      );
+    }
+    return '<div class="art">' + artMarkup(product.art) + "</div>";
+  }
+
   function renderProduct(product) {
     var colours = product.colours || [];
     var swatch = colours.length ? colours[0].swatch : (product.swatch || "#d2bc96");
     var badges = '<div class="badge-row">' +
+      (product.comingSoon ? '<span class="badge perk">Coming soon</span>' : "") +
       (product.printed ? '<span class="badge">' + esc(product.printed) + "</span>" : "") +
       (product.perk ? '<span class="badge perk">Free magnet</span>' : "") +
       "</div>";
     var demo = product.demoUrl
       ? '<p><a class="demo-link" href="' + esc(product.demoUrl) + '" target="_blank" rel="noopener noreferrer">Watch the demo<span class="vh"> (opens YouTube in a new tab)</span></a></p>'
       : "";
-    var points = product.points.map(function (point) {
+    var points = (product.points || []).map(function (point) {
       return "<li>" + esc(point) + "</li>";
     }).join("");
+    var price = product.comingSoon ? "" : '<p class="price">' + pounds(product.price) + "</p>";
+    var actions = product.comingSoon
+      ? '<div class="actions soon-actions">' +
+        '<button type="button" class="btn ghost" data-message="' + esc(product.id) + '">Message us</button>' +
+        "</div>"
+      : '<div class="actions">' +
+        '<button type="button" class="btn primary" data-buy="' + esc(product.id) + '">Buy now</button>' +
+        '<button type="button" class="btn ghost" data-message="' + esc(product.id) + '">Message us</button>' +
+        "</div>";
     return (
-      '<article class="card" id="product-' + esc(product.id) + '" data-product="' + esc(product.id) + '" style="--swatch:' + safeHex(swatch) + '">' +
-      '<div class="art">' + artMarkup(product.art) + "</div>" +
+      '<article class="card' + (product.comingSoon ? " soon" : "") + '" id="product-' + esc(product.id) + '" data-product="' + esc(product.id) + '" style="--swatch:' + safeHex(swatch) + '">' +
+      mediaMarkup(product) +
       '<div class="card-body">' +
       badges +
       "<h3>" + esc(product.name) + "</h3>" +
-      '<p class="price">' + pounds(product.price) + "</p>" +
+      price +
       '<p class="summary">' + esc(product.summary) + "</p>" +
-      '<ul class="ticks">' + points + "</ul>" +
+      (points ? '<ul class="ticks">' + points + "</ul>" : "") +
       colourControls(product) +
       demo +
-      '<div class="actions">' +
-      '<button type="button" class="btn primary" data-buy="' + esc(product.id) + '">Buy now</button>' +
-      '<button type="button" class="btn ghost" data-message="' + esc(product.id) + '">Message us</button>' +
-      "</div></div></article>"
+      actions +
+      "</div></article>"
     );
   }
 
@@ -441,22 +565,34 @@ var FEATURED_BUNDLE = {
   function renderHero() {
     var product = findProduct("comcover");
     var slot = document.getElementById("hero-sketch");
-    if (!product || !slot) return;
+    if (!product || !slot || !product.image) return;
     slot.innerHTML =
-      '<div class="monitor-screen">' +
-      '<p class="monitor-kicker">In the catalogue</p>' +
-      '<p class="monitor-title">' + esc(product.name) + "</p>" +
-      '<p class="monitor-price">' + pounds(product.price) + "</p>" +
-      '<div class="monitor-buttons"><span>Buy now</span><span>Message</span></div>' +
-      "</div>" +
-      '<div class="rainbow"></div>';
+      '<img src="' + esc(product.image) + '" alt="' + esc(product.imageAlt || product.name) + '" width="1000" height="757">';
   }
 
-  function renderExamples() {
-    var list = document.getElementById("example-list");
-    if (!list) return;
-    list.innerHTML = HW3D_EXAMPLES.map(function (item) {
-      return "<li><strong>" + esc(item.name) + "</strong><span>" + esc(item.note) + "</span></li>";
+  var RANGES = [
+    { id: "commodore", title: "Commodore", intro: "Covers, a hub, a tape rack and magnets for the C64 and the C64 Ultimate." },
+    { id: "spectrum", title: "ZX Spectrum", intro: "Microdrive-style storage, cassette and cartridge USB bits, and racks for the classic Spectrum." },
+    { id: "next", title: "Spectrum Next", htmlId: "spectrum-next", intro: "Covers, a hub, racks and a storage box made to sit with the ZX Spectrum Next." }
+  ];
+
+  function renderCatalogue() {
+    var root = document.getElementById("catalogue-root");
+    if (!root) return;
+    root.innerHTML = RANGES.map(function (range) {
+      var items = PRODUCTS.filter(function (product) { return product.platform === range.id; });
+      if (!items.length) return "";
+      var sectionId = range.htmlId || range.id;
+      var grid = items.map(renderProduct).join("");
+      var bundle = range.id === "commodore" ? '<article class="panel examples" id="bundle-slot" aria-labelledby="bundle-title"></article>' : "";
+      return (
+        '<section class="range-block" id="' + esc(sectionId) + '" aria-labelledby="' + esc(sectionId) + '-title">' +
+        '<h3 class="range-title" id="' + esc(sectionId) + '-title">' + esc(range.title) + "</h3>" +
+        '<p class="section-intro">' + esc(range.intro) + "</p>" +
+        '<div class="grid">' + grid + "</div>" +
+        bundle +
+        "</section>"
+      );
     }).join("");
   }
 
@@ -492,6 +628,27 @@ var FEATURED_BUNDLE = {
     if (buyResult) buyResult.hidden = true;
   }
 
+  function setBuyThumb(id) {
+    var thumb = document.getElementById("buy-thumb");
+    if (!thumb) return;
+    var product = null;
+    if (id === "bundle") {
+      var items = FEATURED_BUNDLE.productIds.map(findProduct).filter(function (item) { return item && item.image; });
+      product = items[0] || null;
+    } else {
+      product = findProduct(id);
+    }
+    if (product && product.image) {
+      thumb.src = product.image;
+      thumb.alt = product.imageAlt || product.name;
+      thumb.hidden = false;
+    } else {
+      thumb.removeAttribute("src");
+      thumb.alt = "";
+      thumb.hidden = true;
+    }
+  }
+
   function rememberFocus() {
     var active = document.activeElement;
     if (active && active.closest && active.closest("dialog")) return;
@@ -514,6 +671,7 @@ var FEATURED_BUNDLE = {
       buyTitle.textContent = product.name;
       buyDetail.textContent = (colour ? "Colour: " + colour + ". " : "") + "Price: " + pounds(product.price) + ".";
     }
+    setBuyThumb(id);
     resetBuyForm();
     rememberFocus();
     buyDialog.showModal();
@@ -544,8 +702,7 @@ var FEATURED_BUNDLE = {
 
   fillNameAndPrice();
   renderHero();
-  document.getElementById("catalogue-grid").innerHTML = PRODUCTS.map(renderProduct).join("");
-  renderExamples();
+  renderCatalogue();
   renderBundle();
 
   document.addEventListener("click", function (event) {
