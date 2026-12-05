@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Covers, hubs and retro accessories for the Commodore 64, the ZX Spectrum and the ZX Spectrum Next. Designed in Glasgow and made with HW3D.">
-  <title>Ronnie's Retro Bits</title>
+  <meta name="description" content="Ronnie's RetroPrintz: covers, hubs, cases and retro accessories for the ZX Spectrum Next, N-GO, the ZX Spectrum and the Commodore 64. Designed in Glasgow and made with HW3D.">
+  <title>Ronnie's RetroPrintz</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -18,17 +18,22 @@
   <div class="rainbow" role="presentation"></div>
 
   <header class="site-header wrap">
-    <div>
-      <p class="kicker">Glasgow</p>
-      <p class="wordmark" data-shop-name></p>
+    <div class="brand">
+      <img class="logo" src="images/retroprintz-logo.jpg" width="240" height="160" alt="Ronnie's RetroPrintz">
+      <div>
+        <p class="kicker">Glasgow</p>
+        <p class="wordmark" data-shop-name></p>
+      </div>
     </div>
+    <p class="contact-line">Email <a href="mailto:retroprintz@icloud.com">retroprintz@icloud.com</a> or Facebook Messenger.</p>
   </header>
 
   <nav class="nav wrap" aria-label="On this page">
     <a href="#hero">Shop</a>
-    <a href="#commodore">Commodore</a>
-    <a href="#spectrum">ZX Spectrum</a>
     <a href="#spectrum-next">Spectrum Next</a>
+    <a href="#n-go">N-GO</a>
+    <a href="#spectrum">ZX Spectrum</a>
+    <a href="#commodore">Commodore</a>
     <a href="#about">About</a>
     <a href="#delivery">Delivery</a>
   </nav>
@@ -39,7 +44,7 @@
         <div>
           <p class="kicker">Covers, hubs and retro bits</p>
           <h1 id="hero-title">Accessories for the machines you care about.</h1>
-          <p class="lede"><span data-shop-name></span> makes covers, hubs, racks and retro USB bits for the Commodore 64, the C64 Ultimate, the ZX Spectrum and the ZX Spectrum Next. See the price, pick a colour, then buy or send a message.</p>
+          <p class="lede"><span data-shop-name></span> makes covers, hubs, racks, cases and retro USB bits for the ZX Spectrum Next, N-GO, the ZX Spectrum, the Commodore 64 and the C64 Ultimate. See the price, pick a colour, then buy or send a message.</p>
           <div class="trust">
             <h3>Why people buy here</h3>
             <ul class="ticks">
@@ -52,7 +57,7 @@
         </div>
         <div>
           <figure class="hero-photo" id="hero-sketch"></figure>
-          <p class="sketch-caption">ComCover 64, as it appears in the catalogue.</p>
+          <p class="sketch-caption" id="hero-caption">ZX Spectrum Next Cover, as it appears in the catalogue.</p>
         </div>
       </div>
     </section>
@@ -60,11 +65,12 @@
     <section class="wrap" id="catalogue" aria-labelledby="catalogue-title">
       <p class="section-kicker">The range</p>
       <h2 id="catalogue-title">The catalogue</h2>
-      <p class="section-intro">Housings, covers and racks, 3D printed for everyday use, grouped by machine. Every item you can buy has Buy now and Message us side by side. A colour-matched breadbin magnet is included free with every ComCover or ComHub order.</p>
+      <p class="section-intro">Housings, covers, cases and racks, 3D printed for everyday use, grouped by machine. Most items can be made in a range of colours, including custom colours on request. Every item you can buy has Buy now and Message us side by side. A colour-matched breadbin magnet is included free with every ComCover or ComHub order.</p>
       <nav class="range-nav" aria-label="Catalogue by machine">
-        <a href="#commodore">Commodore</a>
-        <a href="#spectrum">ZX Spectrum</a>
         <a href="#spectrum-next">Spectrum Next</a>
+        <a href="#n-go">N-GO</a>
+        <a href="#spectrum">ZX Spectrum</a>
+        <a href="#commodore">Commodore</a>
       </nav>
       <div id="catalogue-root"></div>
       <noscript>
@@ -76,6 +82,7 @@
       <p class="section-kicker">The shop</p>
       <h2 id="about-title">About</h2>
       <p class="section-intro">Designed in Glasgow by a retro fan, and made with <a href="https://hw3d.uk" target="_blank" rel="noopener noreferrer">HW3D<span class="vh"> (opens in a new tab)</span></a>. The covers, hubs and racks are 3D printed, then packed and posted from the UK.</p>
+      <p class="section-intro">You can also email <a href="mailto:retroprintz@icloud.com">retroprintz@icloud.com</a> or reach us on Facebook Messenger.</p>
       <p class="section-intro">If you have a question about a colour, a fit or an order, use Message us beside any product, or <button type="button" class="text-link" data-message="general">send a message here</button>.</p>
     </section>
 
@@ -88,7 +95,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="disclaimer">These products are original designs. They are not official, and they are not endorsed by Commodore or Sinclair.</p>
+      <p class="disclaimer">These products are original designs. They are not official, and they are not endorsed by Commodore, Sinclair or Spectrum Next (SpecNext).</p>
     </div>
   </footer>
 
@@ -144,6 +151,18 @@
         <button type="button" class="btn primary" data-close>Close</button>
       </div>
     </div>
+  </dialog>
+
+
+  <dialog id="lightbox-dialog" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="dialog-top">
+      <p class="dialog-kicker" id="lightbox-title">Review</p>
+      <button type="button" class="btn ghost" data-close>Close</button>
+    </div>
+    <figure class="lightbox-figure">
+      <img id="lightbox-image" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
   </dialog>
 
   <script src="js/shop.js"></script>
