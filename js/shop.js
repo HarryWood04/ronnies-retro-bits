@@ -1,0 +1,590 @@
+/**
+ * Ronnie's concept shop.
+ * Change the shop name, products, prices and bundle here only.
+ * Prices are whole pounds. Colour swatches are stand-ins Ronnie can replace.
+ * Founders uses a gold stand-in, from the warm glow in his ComCover demo.
+ */
+var SHOP_NAME = "Ronnie's Retro Bits";
+
+var PRODUCTS = [
+  {
+    id: "comcover",
+    name: "ComCover 64",
+    price: 37,
+    summary: "Full enclosed protective cover for the C64 and the C64 Ultimate.",
+    points: [
+      "Translucent ribbed clear shell",
+      "A colour glow through the case",
+      "Free colour-matched breadbin magnet with this order"
+    ],
+    art: "cover",
+    printed: "3D-printed",
+    perk: true,
+    demoUrl: "https://youtu.be/qMsf3XAQo1Y",
+    colours: [
+      { id: "beige", label: "Beige", swatch: "#d2bc96" },
+      { id: "starlight", label: "Starlight", swatch: "#d9e6f6" },
+      { id: "founders", label: "Founders", swatch: "#e2b43a" }
+    ]
+  },
+  {
+    id: "comcover-lite",
+    name: "ComCover Lite",
+    price: 29,
+    summary: "Keyboard-only protective cover for the C64.",
+    points: [
+      "Covers the keys",
+      "A lighter cover beside the full ComCover",
+      "Free colour-matched breadbin magnet with this order"
+    ],
+    art: "lite",
+    printed: "3D-printed",
+    perk: true,
+    swatch: "#efe8dc"
+  },
+  {
+    id: "comhub",
+    name: "ComHub 64 USB Hub",
+    price: 32,
+    summary: "Mini USB 2 hub, styled as a replica 1541 disk drive.",
+    points: [
+      "Retractable front cover",
+      "Includes an 8GB USB drive",
+      "Clear colour-coded cable",
+      "Free colour-matched breadbin magnet with this order"
+    ],
+    art: "hub",
+    printed: "3D-printed shell",
+    perk: true,
+    demoUrl: "https://youtu.be/dU7M2JisYmY",
+    swatch: "#e6d3a4"
+  },
+  {
+    id: "next-cover",
+    name: "ZX Spectrum Next Cover",
+    price: 30,
+    summary: "A cover for all versions of the Spectrum Next.",
+    points: [
+      "Fits every version of the Spectrum Next",
+      "Black, Purple or White"
+    ],
+    art: "next",
+    printed: "3D-printed",
+    colours: [
+      { id: "black", label: "Black", swatch: "#1a1724" },
+      { id: "purple", label: "Purple", swatch: "#5c2d86" },
+      { id: "white", label: "White", swatch: "#f4f1ea" }
+    ]
+  },
+  {
+    id: "white-microdrive",
+    name: "The White Microdrive",
+    price: 35,
+    summary: "Microdrive-style retro USB storage.",
+    points: [
+      "Styled like a classic Microdrive",
+      "The white finish"
+    ],
+    art: "microdrive",
+    printed: "3D-printed shell",
+    swatch: "#f7f4ee"
+  },
+  {
+    id: "microdrive-2",
+    name: "The Microdrive 2",
+    price: 65,
+    summary: "Retro Microdrive-style device.",
+    points: [
+      "A separate model from the White Microdrive",
+      "Microdrive styling for the desk"
+    ],
+    art: "microdrive2",
+    printed: "3D-printed shell",
+    swatch: "#d8d2c8"
+  },
+  {
+    id: "the-tape",
+    name: "The Tape",
+    price: 22,
+    summary: "Cassette-shaped 8GB USB drive.",
+    points: [
+      "Shaped like a cassette",
+      "8GB of USB storage"
+    ],
+    art: "tape",
+    printed: "3D-printed shell",
+    swatch: "#d7ecf4"
+  },
+  {
+    id: "rom-cartridge",
+    name: "ROM Cartridge USB",
+    price: 24,
+    summary: "Cartridge-shaped 32GB USB drive.",
+    points: [
+      "Shaped like a ROM cartridge",
+      "32GB of USB storage"
+    ],
+    art: "cart",
+    printed: "3D-printed shell",
+    swatch: "#3a2e86"
+  },
+  {
+    id: "comrack",
+    name: "The ComRack",
+    price: 27,
+    summary: "A display rack to showcase your favourite original C64 games.",
+    points: [
+      "For showing original C64 games",
+      "Sits with the machine"
+    ],
+    art: "rack",
+    printed: "3D-printed",
+    swatch: "#cbb892"
+  },
+  {
+    id: "breadbin-magnet",
+    name: "Breadbin fridge magnet",
+    price: 5,
+    summary: "A breadbin fridge magnet.",
+    points: [
+      "Colour-matched to the ComCover or ComHub",
+      "Free with every ComCover or ComHub order",
+      "On its own at this price"
+    ],
+    art: "magnet",
+    printed: "3D-printed",
+    swatch: "#e7d7b6"
+  }
+];
+
+/** Extra names from https://hw3d.uk/retro-computing — examples, not priced here. */
+var HW3D_EXAMPLES = [
+  { name: "NextHub", note: "A hub accessory for the ZX Spectrum Next." },
+  { name: "NextRack", note: "A rack to organise and display a Spectrum Next setup." },
+  { name: "NextRack Expansion", note: "Extra capacity for the NextRack." },
+  { name: "NextBox", note: "A storage and transport box for the Spectrum Next and its accessories." },
+  { name: "SpecRack", note: "A rack for a ZX Spectrum setup." },
+  { name: "SpecRack Expansion", note: "Extra capacity for the SpecRack." },
+  { name: "ComRack Expansion", note: "Extra capacity for the ComRack." }
+];
+
+var FEATURED_BUNDLE = {
+  title: "Cover and hub",
+  productIds: ["comcover", "comhub"],
+  blurb: "An example of two products shown together. You set any bundle price."
+};
+
+(function () {
+  var buyDialog = document.getElementById("buy-dialog");
+  var messageDialog = document.getElementById("message-dialog");
+  var buyTitle = document.getElementById("buy-title");
+  var buyDetail = document.getElementById("buy-detail");
+  var messageContext = document.getElementById("message-context");
+  var messageForm = document.getElementById("message-form");
+  var messageResult = document.getElementById("message-result");
+  var resultTitle = document.getElementById("result-title");
+  var lastFocus = null;
+  var aboutId = "general";
+  var restoreFocus = true;
+
+  function pounds(amount) {
+    return "£" + String(Math.round(Number(amount)));
+  }
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function safeHex(value) {
+    return /^#[0-9a-fA-F]{6}$/.test(value) ? value : "#d2bc96";
+  }
+
+  function findProduct(id) {
+    for (var i = 0; i < PRODUCTS.length; i += 1) {
+      if (PRODUCTS[i].id === id) return PRODUCTS[i];
+    }
+    return null;
+  }
+
+  function svg(inner) {
+    return '<svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">' + inner + "</svg>";
+  }
+
+  function artMarkup(kind) {
+    if (kind === "cover") {
+      return svg(
+        '<ellipse cx="160" cy="154" rx="110" ry="10" fill="var(--swatch)"/>' +
+        '<rect x="54" y="62" width="212" height="84" rx="18" fill="#e7d7b6" stroke="#1c1630" stroke-width="3"/>' +
+        '<rect x="76" y="84" width="168" height="44" rx="4" fill="#241c4e"/>' +
+        '<g fill="#f6f0e4">' +
+        '<rect x="88" y="94" width="16" height="10"/><rect x="110" y="94" width="16" height="10"/>' +
+        '<rect x="132" y="94" width="16" height="10"/><rect x="154" y="94" width="16" height="10"/>' +
+        '<rect x="176" y="94" width="16" height="10"/><rect x="198" y="94" width="28" height="10"/>' +
+        '<rect x="88" y="110" width="16" height="8"/><rect x="110" y="110" width="116" height="8"/>' +
+        "</g>" +
+        '<rect x="42" y="34" width="236" height="42" rx="10" fill="var(--swatch)" fill-opacity="0.55" stroke="#1c1630" stroke-width="3"/>' +
+        '<g stroke="#1c1630" stroke-width="2" opacity="0.4">' +
+        '<path d="M66 34v42M90 34v42M114 34v42M138 34v42M162 34v42M186 34v42M210 34v42M234 34v42M258 34v42"/>' +
+        "</g>"
+      );
+    }
+    if (kind === "lite") {
+      return svg(
+        '<rect x="28" y="86" width="264" height="52" rx="8" fill="#e7d7b6" stroke="#1c1630" stroke-width="3"/>' +
+        '<g fill="#241c4e">' +
+        '<rect x="44" y="98" width="18" height="12"/><rect x="68" y="98" width="18" height="12"/>' +
+        '<rect x="92" y="98" width="18" height="12"/><rect x="116" y="98" width="18" height="12"/>' +
+        '<rect x="140" y="98" width="18" height="12"/><rect x="164" y="98" width="18" height="12"/>' +
+        '<rect x="188" y="98" width="18" height="12"/><rect x="212" y="98" width="18" height="12"/>' +
+        '<rect x="236" y="98" width="40" height="12"/>' +
+        '<rect x="44" y="116" width="18" height="10"/><rect x="68" y="116" width="160" height="10"/>' +
+        "</g>" +
+        '<rect x="28" y="58" width="264" height="32" rx="8" fill="var(--swatch)" fill-opacity="0.7" stroke="#1c1630" stroke-width="3"/>' +
+        '<g stroke="#1c1630" stroke-width="2" opacity="0.35">' +
+        '<path d="M52 58v32M80 58v32M108 58v32M136 58v32M164 58v32M192 58v32M220 58v32M248 58v32"/>' +
+        "</g>"
+      );
+    }
+    if (kind === "hub") {
+      return svg(
+        '<rect x="24" y="36" width="188" height="112" rx="6" fill="#e8d7ae" stroke="#1c1630" stroke-width="3"/>' +
+        '<rect x="24" y="36" width="188" height="26" fill="#d8c496" stroke="#1c1630" stroke-width="3"/>' +
+        '<text x="36" y="54" fill="#1c1630" font-size="13" font-family="Cascadia Mono, monospace">COMHUB</text>' +
+        '<text x="158" y="54" fill="#1c1630" font-size="13" font-family="Cascadia Mono, monospace">1541</text>' +
+        '<rect x="40" y="74" width="156" height="34" fill="#1c1630"/>' +
+        '<rect x="48" y="80" width="140" height="5" fill="#d70000"/>' +
+        '<rect x="48" y="87" width="140" height="5" fill="#d7d700"/>' +
+        '<rect x="48" y="94" width="140" height="5" fill="#00a040"/>' +
+        '<rect x="48" y="101" width="140" height="5" fill="#00b4cc"/>' +
+        '<path d="M92 108 h72 l8 20 h-88 z" fill="#241c4e" stroke="#1c1630" stroke-width="3"/>' +
+        '<circle cx="48" cy="124" r="5" fill="#d70000" stroke="#1c1630" stroke-width="2"/>' +
+        '<path d="M212 96 H286" stroke="#e7eef6" stroke-width="8"/>' +
+        '<rect x="226" y="88" width="8" height="16" fill="#d70000"/>' +
+        '<rect x="244" y="88" width="8" height="16" fill="#00a040"/>' +
+        '<rect x="262" y="88" width="8" height="16" fill="#2424c0"/>' +
+        '<rect x="286" y="84" width="22" height="24" fill="#f7f4ee" stroke="#1c1630" stroke-width="2"/>'
+      );
+    }
+    if (kind === "next") {
+      return svg(
+        '<path d="M36 128 h248 l-18-70 H62 z" fill="var(--swatch)" stroke="#1c1630" stroke-width="3"/>' +
+        '<rect x="78" y="78" width="164" height="34" fill="#241c4e" stroke="#1c1630" stroke-width="2"/>' +
+        '<g fill="#f6f0e4">' +
+        '<rect x="88" y="86" width="14" height="8"/><rect x="106" y="86" width="14" height="8"/>' +
+        '<rect x="124" y="86" width="14" height="8"/><rect x="142" y="86" width="14" height="8"/>' +
+        '<rect x="160" y="86" width="14" height="8"/><rect x="178" y="86" width="14" height="8"/>' +
+        '<rect x="196" y="86" width="28" height="8"/>' +
+        '<rect x="88" y="98" width="136" height="6"/>' +
+        "</g>" +
+        '<rect x="70" y="118" width="36" height="6" fill="#d70000"/>' +
+        '<rect x="106" y="118" width="36" height="6" fill="#d7d700"/>' +
+        '<rect x="142" y="118" width="36" height="6" fill="#00a040"/>' +
+        '<rect x="178" y="118" width="36" height="6" fill="#00b4cc"/>' +
+        '<rect x="214" y="118" width="36" height="6" fill="#2424c0"/>'
+      );
+    }
+    if (kind === "microdrive") {
+      return svg(
+        '<rect x="36" y="62" width="214" height="62" rx="4" fill="#f7f4ee" stroke="#1c1630" stroke-width="3"/>' +
+        '<rect x="36" y="62" width="18" height="62" fill="#d70000"/>' +
+        '<rect x="74" y="76" width="128" height="34" fill="#efe4d0" stroke="#1c1630" stroke-width="2"/>' +
+        '<rect x="250" y="74" width="34" height="38" fill="#1c1630"/>' +
+        '<g fill="#d7d700">' +
+        '<rect x="256" y="80" width="6" height="26"/><rect x="266" y="80" width="6" height="26"/>' +
+        '<rect x="276" y="80" width="6" height="26"/>' +
+        "</g>"
+      );
+    }
+    if (kind === "microdrive2") {
+      return svg(
+        '<rect x="40" y="46" width="200" height="92" rx="4" fill="#f3efe8" stroke="#1c1630" stroke-width="3"/>' +
+        '<rect x="40" y="46" width="16" height="92" fill="#1c1630"/>' +
+        '<rect x="44" y="46" width="6" height="92" fill="#d70000"/>' +
+        '<rect x="72" y="60" width="122" height="24" fill="#241c4e"/>' +
+        '<rect x="72" y="92" width="122" height="24" fill="#efe4d0" stroke="#1c1630" stroke-width="2"/>' +
+        '<rect x="240" y="70" width="40" height="44" fill="#1c1630"/>' +
+        '<g fill="#f6f0e4">' +
+        '<rect x="248" y="78" width="6" height="28"/><rect x="258" y="78" width="6" height="28"/>' +
+        '<rect x="268" y="78" width="6" height="28"/>' +
+        "</g>"
+      );
+    }
+    if (kind === "tape") {
+      return svg(
+        '<rect x="48" y="46" width="224" height="96" rx="10" fill="#f4efe6" stroke="#1c1630" stroke-width="3"/>' +
+        '<circle cx="70" cy="64" r="4" fill="#1c1630"/><circle cx="250" cy="64" r="4" fill="#1c1630"/>' +
+        '<circle cx="70" cy="124" r="4" fill="#1c1630"/><circle cx="250" cy="124" r="4" fill="#1c1630"/>' +
+        '<rect x="78" y="62" width="164" height="48" fill="#d7ecf4" stroke="#1c1630" stroke-width="2"/>' +
+        '<circle cx="124" cy="86" r="16" fill="none" stroke="#1c1630" stroke-width="3"/>' +
+        '<circle cx="196" cy="86" r="16" fill="none" stroke="#1c1630" stroke-width="3"/>' +
+        '<circle cx="124" cy="86" r="4" fill="#1c1630"/><circle cx="196" cy="86" r="4" fill="#1c1630"/>' +
+        '<path d="M140 86 h40" stroke="#1c1630" stroke-width="2"/>' +
+        '<rect x="108" y="116" width="104" height="16" fill="#241c4e"/>' +
+        '<text x="138" y="128" fill="#f6f0e4" font-size="12" font-family="Cascadia Mono, monospace">8GB</text>'
+      );
+    }
+    if (kind === "cart") {
+      return svg(
+        '<rect x="104" y="24" width="112" height="104" rx="6" fill="#f4efe6" stroke="#1c1630" stroke-width="3"/>' +
+        '<rect x="116" y="36" width="88" height="40" fill="var(--swatch)"/>' +
+        '<text x="132" y="61" fill="#f6f0e4" font-size="14" font-family="Cascadia Mono, monospace">32GB</text>' +
+        '<g fill="#d7d700" stroke="#1c1630" stroke-width="1">' +
+        '<rect x="118" y="128" width="8" height="24"/><rect x="130" y="128" width="8" height="24"/>' +
+        '<rect x="142" y="128" width="8" height="24"/><rect x="154" y="128" width="8" height="24"/>' +
+        '<rect x="166" y="128" width="8" height="24"/><rect x="178" y="128" width="8" height="24"/>' +
+        '<rect x="190" y="128" width="8" height="24"/>' +
+        "</g>" +
+        '<rect x="116" y="116" width="88" height="12" fill="#1c1630"/>'
+      );
+    }
+    if (kind === "rack") {
+      return svg(
+        '<rect x="78" y="40" width="10" height="110" fill="#1c1630"/>' +
+        '<rect x="232" y="40" width="10" height="110" fill="#1c1630"/>' +
+        '<rect x="78" y="78" width="164" height="8" fill="#1c1630"/>' +
+        '<rect x="78" y="142" width="164" height="8" fill="#1c1630"/>' +
+        '<rect x="100" y="40" width="16" height="38" fill="#241c4e" stroke="#1c1630"/>' +
+        '<rect x="120" y="28" width="16" height="50" fill="#d70000" stroke="#1c1630"/>' +
+        '<rect x="140" y="46" width="16" height="32" fill="#00a040" stroke="#1c1630"/>' +
+        '<rect x="160" y="34" width="16" height="44" fill="#d7d700" stroke="#1c1630"/>' +
+        '<rect x="180" y="42" width="16" height="36" fill="#2424c0" stroke="#1c1630"/>' +
+        '<rect x="200" y="30" width="16" height="48" fill="#c800a0" stroke="#1c1630"/>' +
+        '<rect x="104" y="96" width="22" height="46" fill="#e7d7b6" stroke="#1c1630"/>' +
+        '<rect x="132" y="102" width="22" height="40" fill="#d2bc96" stroke="#1c1630"/>' +
+        '<rect x="160" y="92" width="22" height="50" fill="#f4f1ea" stroke="#1c1630"/>' +
+        '<rect x="188" y="100" width="22" height="42" fill="#5c2d86" stroke="#1c1630"/>'
+      );
+    }
+    return svg(
+      '<rect x="96" y="28" width="128" height="108" rx="8" fill="#ece7df" stroke="#1c1630" stroke-width="3"/>' +
+      '<rect x="114" y="46" width="92" height="52" rx="12" fill="var(--swatch)" stroke="#1c1630" stroke-width="3"/>' +
+      '<rect x="128" y="60" width="64" height="22" rx="3" fill="#241c4e"/>' +
+      '<path d="M132 132 v-16 a28 28 0 0 1 56 0 v16 h-14 v-16 a14 14 0 0 0 -28 0 v16 z" fill="#d70000" stroke="#1c1630" stroke-width="3"/>'
+    );
+  }
+
+  function colourControls(product) {
+    if (!product.colours || !product.colours.length) return "";
+    var buttons = product.colours.map(function (colour, index) {
+      var hex = safeHex(colour.swatch);
+      return (
+        '<button type="button" class="chip" data-colour data-label="' + esc(colour.label) +
+        '" data-swatch="' + hex + '" aria-pressed="' + (index === 0 ? "true" : "false") + '">' +
+        '<span class="dot" style="background:' + hex + '" aria-hidden="true"></span>' +
+        esc(colour.label) + "</button>"
+      );
+    }).join("");
+    return (
+      '<div class="chips" role="group" aria-label="Colour for ' + esc(product.name) + '">' + buttons + "</div>" +
+      '<p class="picked" aria-live="polite">Selected colour: <span data-picked>' + esc(product.colours[0].label) + "</span></p>"
+    );
+  }
+
+  function renderProduct(product) {
+    var colours = product.colours || [];
+    var swatch = colours.length ? colours[0].swatch : (product.swatch || "#d2bc96");
+    var badges = '<div class="badge-row">' +
+      (product.printed ? '<span class="badge">' + esc(product.printed) + "</span>" : "") +
+      (product.perk ? '<span class="badge perk">Free magnet</span>' : "") +
+      "</div>";
+    var demo = product.demoUrl
+      ? '<p><a class="demo-link" href="' + esc(product.demoUrl) + '" target="_blank" rel="noopener noreferrer">Watch the demo<span class="vh"> (opens YouTube in a new tab)</span></a></p>'
+      : "";
+    var points = product.points.map(function (point) {
+      return "<li>" + esc(point) + "</li>";
+    }).join("");
+    return (
+      '<article class="card" id="product-' + esc(product.id) + '" data-product="' + esc(product.id) + '" style="--swatch:' + safeHex(swatch) + '">' +
+      '<div class="art">' + artMarkup(product.art) + "</div>" +
+      '<div class="card-body">' +
+      badges +
+      "<h3>" + esc(product.name) + "</h3>" +
+      '<p class="price">' + pounds(product.price) + "</p>" +
+      '<p class="summary">' + esc(product.summary) + "</p>" +
+      '<ul class="ticks">' + points + "</ul>" +
+      colourControls(product) +
+      demo +
+      '<div class="actions">' +
+      '<button type="button" class="btn primary" data-buy="' + esc(product.id) + '">Buy now</button>' +
+      '<button type="button" class="btn ghost" data-message="' + esc(product.id) + '">Message Ronnie</button>' +
+      "</div></div></article>"
+    );
+  }
+
+  function selectedColour(id) {
+    var card = document.querySelector('[data-product="' + id + '"]');
+    if (!card) return "";
+    var pressed = card.querySelector('[data-colour][aria-pressed="true"]');
+    return pressed ? pressed.getAttribute("data-label") : "";
+  }
+
+  function fillNameAndPrice() {
+    document.querySelectorAll("[data-shop-name]").forEach(function (el) {
+      el.textContent = SHOP_NAME;
+    });
+    document.title = SHOP_NAME + " · concept shop for Ronnie Simpson";
+    document.querySelectorAll("[data-name-for]").forEach(function (el) {
+      var product = findProduct(el.getAttribute("data-name-for"));
+      if (product) el.textContent = product.name;
+    });
+    document.querySelectorAll("[data-price-for]").forEach(function (el) {
+      var product = findProduct(el.getAttribute("data-price-for"));
+      if (product) el.textContent = pounds(product.price);
+    });
+  }
+
+  function renderHero() {
+    var product = findProduct("comcover");
+    var slot = document.getElementById("hero-sketch");
+    if (!product || !slot) return;
+    slot.innerHTML =
+      '<div class="monitor-screen">' +
+      '<p class="monitor-kicker">Shop mock</p>' +
+      '<p class="monitor-title">' + esc(product.name) + "</p>" +
+      '<p class="monitor-price">' + pounds(product.price) + "</p>" +
+      '<div class="monitor-buttons"><span>Buy now</span><span>Message</span></div>' +
+      "</div>" +
+      '<div class="rainbow"></div>';
+  }
+
+  function renderExamples() {
+    var list = document.getElementById("example-list");
+    if (!list) return;
+    list.innerHTML = HW3D_EXAMPLES.map(function (item) {
+      return "<li><strong>" + esc(item.name) + "</strong><span>" + esc(item.note) + "</span></li>";
+    }).join("");
+  }
+
+  function renderBundle() {
+    var slot = document.getElementById("bundle-slot");
+    var items = FEATURED_BUNDLE.productIds.map(findProduct).filter(Boolean);
+    if (!slot || items.length < 2) return;
+    slot.innerHTML =
+      "<h3>Featured bundle</h3>" +
+      "<p>" + esc(FEATURED_BUNDLE.blurb) + "</p>" +
+      "<p><strong>" + esc(FEATURED_BUNDLE.title) + "</strong></p>" +
+      "<ul class=\"bundle-list\">" +
+      items.map(function (item) {
+        return "<li><a href=\"#product-" + esc(item.id) + "\">" + esc(item.name) + "</a><span>" + pounds(item.price) + "</span></li>";
+      }).join("") +
+      "</ul>" +
+      '<p class="fine">Listed prices, shown together. Any bundle price is yours to set.</p>' +
+      '<div class="actions">' +
+      '<button type="button" class="btn primary" data-buy="bundle">Buy now</button>' +
+      '<button type="button" class="btn ghost" data-message="bundle">Message Ronnie</button>' +
+      "</div>";
+  }
+
+  function resetMessageForm() {
+    messageForm.reset();
+    messageForm.hidden = false;
+    messageResult.hidden = true;
+  }
+
+  function rememberFocus() {
+    var active = document.activeElement;
+    if (active && active.closest && active.closest("dialog")) return;
+    lastFocus = active;
+  }
+
+  function openBuy(id) {
+    aboutId = id || "general";
+    if (id === "bundle") {
+      var items = FEATURED_BUNDLE.productIds.map(findProduct).filter(Boolean);
+      buyTitle.textContent = FEATURED_BUNDLE.title;
+      buyDetail.textContent = items.map(function (item) {
+        return item.name + " " + pounds(item.price);
+      }).join(" and ") + ". You set any bundle price.";
+    } else {
+      var product = findProduct(id);
+      if (!product) return;
+      var colour = selectedColour(id);
+      buyTitle.textContent = product.name;
+      buyDetail.textContent = (colour ? "Colour: " + colour + ". " : "") + "Price: " + pounds(product.price) + ".";
+    }
+    rememberFocus();
+    buyDialog.showModal();
+  }
+
+  function openMessage(id) {
+    aboutId = id || "general";
+    var sentence = "A note to Ronnie, about the shop.";
+    if (id === "bundle") {
+      sentence = "About the cover and hub bundle.";
+    } else {
+      var product = findProduct(id);
+      if (product) {
+        var colour = selectedColour(id);
+        sentence = "About " + product.name + (colour ? ", " + colour : "") + ".";
+      }
+    }
+    messageContext.textContent = sentence;
+    resetMessageForm();
+    rememberFocus();
+    if (buyDialog.open) {
+      restoreFocus = false;
+      buyDialog.close();
+      restoreFocus = true;
+    }
+    messageDialog.showModal();
+  }
+
+  fillNameAndPrice();
+  renderHero();
+  document.getElementById("catalogue-grid").innerHTML = PRODUCTS.map(renderProduct).join("");
+  renderExamples();
+  renderBundle();
+
+  document.addEventListener("click", function (event) {
+    var chip = event.target.closest("[data-colour]");
+    if (chip) {
+      var card = chip.closest("[data-product]");
+      card.querySelectorAll("[data-colour]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button === chip ? "true" : "false");
+      });
+      card.style.setProperty("--swatch", safeHex(chip.getAttribute("data-swatch")));
+      var picked = card.querySelector("[data-picked]");
+      if (picked) picked.textContent = chip.getAttribute("data-label");
+      return;
+    }
+    var buy = event.target.closest("[data-buy]");
+    if (buy) {
+      openBuy(buy.getAttribute("data-buy"));
+      return;
+    }
+    var message = event.target.closest("[data-message]");
+    if (message) {
+      openMessage(message.getAttribute("data-message"));
+    }
+  });
+
+  document.querySelectorAll("[data-close]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      button.closest("dialog").close();
+    });
+  });
+
+  [buyDialog, messageDialog].forEach(function (dialog) {
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", function () {
+      if (dialog === messageDialog) resetMessageForm();
+      if (restoreFocus && lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    });
+  });
+
+  document.getElementById("buy-to-message").addEventListener("click", function () {
+    openMessage(aboutId);
+  });
+
+  messageForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    messageForm.reset();
+    messageForm.hidden = true;
+    messageResult.hidden = false;
+    resultTitle.focus();
+  });
+})();
