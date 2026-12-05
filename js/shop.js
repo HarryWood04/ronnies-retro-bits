@@ -1,8 +1,7 @@
 /**
- * Ronnie's concept shop.
- * Change the shop name, products, prices and bundle here only.
- * Prices are whole pounds. Colour swatches are stand-ins Ronnie can replace.
- * Founders uses a gold stand-in, from the warm glow in his ComCover demo.
+ * Shop name, products, prices and the featured pair live here only.
+ * Prices are whole pounds. Colour chips use stand-in swatches.
+ * Founders uses a gold stand-in, from the warm glow in the ComCover demo.
  */
 var SHOP_NAME = "Ronnie's Retro Bits";
 
@@ -157,7 +156,7 @@ var PRODUCTS = [
   }
 ];
 
-/** Extra names from https://hw3d.uk/retro-computing — examples, not priced here. */
+/** Extra names from the public HW3D retro computing page — coming soon, not priced here. */
 var HW3D_EXAMPLES = [
   { name: "NextHub", note: "A hub accessory for the ZX Spectrum Next." },
   { name: "NextRack", note: "A rack to organise and display a Spectrum Next setup." },
@@ -171,7 +170,7 @@ var HW3D_EXAMPLES = [
 var FEATURED_BUNDLE = {
   title: "Cover and hub",
   productIds: ["comcover", "comhub"],
-  blurb: "An example of two products shown together. You set any bundle price."
+  blurb: "ComCover 64 and the ComHub 64, often chosen together."
 };
 
 (function () {
@@ -183,6 +182,10 @@ var FEATURED_BUNDLE = {
   var messageForm = document.getElementById("message-form");
   var messageResult = document.getElementById("message-result");
   var resultTitle = document.getElementById("result-title");
+  var buyForm = document.getElementById("buy-form");
+  var buyResult = document.getElementById("buy-result");
+  var buyResultTitle = document.getElementById("buy-result-title");
+  var buyCheckout = document.getElementById("buy-checkout");
   var lastFocus = null;
   var aboutId = "general";
   var restoreFocus = true;
@@ -408,7 +411,7 @@ var FEATURED_BUNDLE = {
       demo +
       '<div class="actions">' +
       '<button type="button" class="btn primary" data-buy="' + esc(product.id) + '">Buy now</button>' +
-      '<button type="button" class="btn ghost" data-message="' + esc(product.id) + '">Message Ronnie</button>' +
+      '<button type="button" class="btn ghost" data-message="' + esc(product.id) + '">Message us</button>' +
       "</div></div></article>"
     );
   }
@@ -424,7 +427,7 @@ var FEATURED_BUNDLE = {
     document.querySelectorAll("[data-shop-name]").forEach(function (el) {
       el.textContent = SHOP_NAME;
     });
-    document.title = SHOP_NAME + " · concept shop for Ronnie Simpson";
+    document.title = SHOP_NAME;
     document.querySelectorAll("[data-name-for]").forEach(function (el) {
       var product = findProduct(el.getAttribute("data-name-for"));
       if (product) el.textContent = product.name;
@@ -441,7 +444,7 @@ var FEATURED_BUNDLE = {
     if (!product || !slot) return;
     slot.innerHTML =
       '<div class="monitor-screen">' +
-      '<p class="monitor-kicker">Shop mock</p>' +
+      '<p class="monitor-kicker">In the catalogue</p>' +
       '<p class="monitor-title">' + esc(product.name) + "</p>" +
       '<p class="monitor-price">' + pounds(product.price) + "</p>" +
       '<div class="monitor-buttons"><span>Buy now</span><span>Message</span></div>' +
@@ -461,8 +464,9 @@ var FEATURED_BUNDLE = {
     var slot = document.getElementById("bundle-slot");
     var items = FEATURED_BUNDLE.productIds.map(findProduct).filter(Boolean);
     if (!slot || items.length < 2) return;
+    var total = items.reduce(function (sum, item) { return sum + item.price; }, 0);
     slot.innerHTML =
-      "<h3>Featured bundle</h3>" +
+      '<h3 id="bundle-title">Often bought together</h3>' +
       "<p>" + esc(FEATURED_BUNDLE.blurb) + "</p>" +
       "<p><strong>" + esc(FEATURED_BUNDLE.title) + "</strong></p>" +
       "<ul class=\"bundle-list\">" +
@@ -470,10 +474,10 @@ var FEATURED_BUNDLE = {
         return "<li><a href=\"#product-" + esc(item.id) + "\">" + esc(item.name) + "</a><span>" + pounds(item.price) + "</span></li>";
       }).join("") +
       "</ul>" +
-      '<p class="fine">Listed prices, shown together. Any bundle price is yours to set.</p>' +
+      '<p class="price">' + pounds(total) + "</p>" +
       '<div class="actions">' +
       '<button type="button" class="btn primary" data-buy="bundle">Buy now</button>' +
-      '<button type="button" class="btn ghost" data-message="bundle">Message Ronnie</button>' +
+      '<button type="button" class="btn ghost" data-message="bundle">Message us</button>' +
       "</div>";
   }
 
@@ -481,6 +485,11 @@ var FEATURED_BUNDLE = {
     messageForm.reset();
     messageForm.hidden = false;
     messageResult.hidden = true;
+  }
+
+  function resetBuyForm() {
+    if (buyForm) buyForm.hidden = false;
+    if (buyResult) buyResult.hidden = true;
   }
 
   function rememberFocus() {
@@ -493,10 +502,11 @@ var FEATURED_BUNDLE = {
     aboutId = id || "general";
     if (id === "bundle") {
       var items = FEATURED_BUNDLE.productIds.map(findProduct).filter(Boolean);
+      var total = items.reduce(function (sum, item) { return sum + item.price; }, 0);
       buyTitle.textContent = FEATURED_BUNDLE.title;
       buyDetail.textContent = items.map(function (item) {
-        return item.name + " " + pounds(item.price);
-      }).join(" and ") + ". You set any bundle price.";
+        return item.name + ", " + pounds(item.price);
+      }).join(", and ") + ". Total " + pounds(total) + ".";
     } else {
       var product = findProduct(id);
       if (!product) return;
@@ -504,15 +514,16 @@ var FEATURED_BUNDLE = {
       buyTitle.textContent = product.name;
       buyDetail.textContent = (colour ? "Colour: " + colour + ". " : "") + "Price: " + pounds(product.price) + ".";
     }
+    resetBuyForm();
     rememberFocus();
     buyDialog.showModal();
   }
 
   function openMessage(id) {
     aboutId = id || "general";
-    var sentence = "A note to Ronnie, about the shop.";
+    var sentence = "A general question about the shop.";
     if (id === "bundle") {
-      sentence = "About the cover and hub bundle.";
+      sentence = "About the cover and hub, bought together.";
     } else {
       var product = findProduct(id);
       if (product) {
@@ -572,6 +583,7 @@ var FEATURED_BUNDLE = {
     });
     dialog.addEventListener("close", function () {
       if (dialog === messageDialog) resetMessageForm();
+      if (dialog === buyDialog) resetBuyForm();
       if (restoreFocus && lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
     });
   });
@@ -579,6 +591,14 @@ var FEATURED_BUNDLE = {
   document.getElementById("buy-to-message").addEventListener("click", function () {
     openMessage(aboutId);
   });
+
+  if (buyCheckout) {
+    buyCheckout.addEventListener("click", function () {
+      if (buyForm) buyForm.hidden = true;
+      if (buyResult) buyResult.hidden = false;
+      if (buyResultTitle && typeof buyResultTitle.focus === "function") buyResultTitle.focus();
+    });
+  }
 
   messageForm.addEventListener("submit", function (event) {
     event.preventDefault();
