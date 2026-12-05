@@ -9,6 +9,9 @@ Open `index.html` directly, or from any static host with the site at the root (G
 Shop name, products, prices, colour chips and the featured pair live at the top of `js/shop.js`.
 
 - `SHOP_NAME` is written into every spot marked `data-shop-name`.
-- `PRODUCTS` is the catalogue. Prices are whole pounds.
-- `HW3D_EXAMPLES` lists further names from the public HW3D retro page, shown as coming soon, without prices.
+- `PRODUCTS` is the catalogue, including coming-soon items. Prices are whole pounds. Each product has a `platform` of `commodore`, `spectrum` or `next`.
 - `FEATURED_BUNDLE` points at two product ids, shown together at the listed prices.
+
+## Product photos
+
+Photos live in `images/` and are referenced from `js/shop.js` (`image` and `imageAlt` on each product). Cards without a photo keep the drawn placeholder. The catalogue is grouped by machine: Commodore, ZX Spectrum and Spectrum Next.

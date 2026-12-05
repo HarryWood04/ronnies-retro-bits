@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Covers, hubs and retro accessories for the Commodore 64, the C64 Ultimate and the ZX Spectrum Next. Designed in Glasgow and made with HW3D.">
+  <meta name="description" content="Covers, hubs and retro accessories for the Commodore 64, the ZX Spectrum and the ZX Spectrum Next. Designed in Glasgow and made with HW3D.">
   <title>Ronnie's Retro Bits</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
@@ -26,7 +26,9 @@
 
   <nav class="nav wrap" aria-label="On this page">
     <a href="#hero">Shop</a>
-    <a href="#catalogue">Catalogue</a>
+    <a href="#commodore">Commodore</a>
+    <a href="#spectrum">ZX Spectrum</a>
+    <a href="#spectrum-next">Spectrum Next</a>
     <a href="#about">About</a>
     <a href="#delivery">Delivery</a>
   </nav>
@@ -37,7 +39,7 @@
         <div>
           <p class="kicker">Covers, hubs and retro bits</p>
           <h1 id="hero-title">Accessories for the machines you care about.</h1>
-          <p class="lede"><span data-shop-name></span> makes covers, hubs, racks and retro USB bits for the Commodore 64, the C64 Ultimate and the ZX Spectrum Next. See the price, pick a colour, then buy or send a message.</p>
+          <p class="lede"><span data-shop-name></span> makes covers, hubs, racks and retro USB bits for the Commodore 64, the C64 Ultimate, the ZX Spectrum and the ZX Spectrum Next. See the price, pick a colour, then buy or send a message.</p>
           <div class="trust">
             <h3>Why people buy here</h3>
             <ul class="ticks">
@@ -49,7 +51,7 @@
           </div>
         </div>
         <div>
-          <div class="monitor" id="hero-sketch" aria-hidden="true"></div>
+          <figure class="hero-photo" id="hero-sketch"></figure>
           <p class="sketch-caption">ComCover 64, as it appears in the catalogue.</p>
         </div>
       </div>
@@ -58,19 +60,16 @@
     <section class="wrap" id="catalogue" aria-labelledby="catalogue-title">
       <p class="section-kicker">The range</p>
       <h2 id="catalogue-title">The catalogue</h2>
-      <p class="section-intro">Housings, covers and racks, 3D printed for everyday use. Every item has Buy now and Message us side by side. A colour-matched breadbin magnet is included free with every ComCover or ComHub order.</p>
-      <div class="grid" id="catalogue-grid"></div>
+      <p class="section-intro">Housings, covers and racks, 3D printed for everyday use, grouped by machine. Every item you can buy has Buy now and Message us side by side. A colour-matched breadbin magnet is included free with every ComCover or ComHub order.</p>
+      <nav class="range-nav" aria-label="Catalogue by machine">
+        <a href="#commodore">Commodore</a>
+        <a href="#spectrum">ZX Spectrum</a>
+        <a href="#spectrum-next">Spectrum Next</a>
+      </nav>
+      <div id="catalogue-root"></div>
       <noscript>
         <p class="section-intro">JavaScript is off, so the catalogue cannot be drawn. This is a concept site, and it takes no payment.</p>
       </noscript>
-
-      <article class="panel examples" id="bundle-slot" aria-labelledby="bundle-title"></article>
-
-      <aside class="examples panel" aria-labelledby="examples-title">
-        <h3 id="examples-title">Coming soon</h3>
-        <p>More of the range, for Spectrum Next and ZX Spectrum setups as well as extra ComRack capacity.</p>
-        <ul id="example-list"></ul>
-      </aside>
     </section>
 
     <section class="wrap" id="about" aria-labelledby="about-title">
@@ -100,6 +99,7 @@
     </div>
     <div id="buy-form">
       <h2 id="buy-title"></h2>
+      <img id="buy-thumb" class="buy-thumb" alt="" hidden width="320" height="240">
       <p id="buy-detail"></p>
       <div class="dialog-actions">
         <button type="button" class="btn primary" id="buy-checkout">Checkout</button>
