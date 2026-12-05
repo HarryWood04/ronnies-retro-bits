@@ -3,7 +3,7 @@
  * Prices are whole pounds. Colour chips use stand-in swatches.
  * Founders uses a gold stand-in, from the warm glow in the ComCover demo.
  */
-var SHOP_NAME = "Ronnie's Retro Bits";
+var SHOP_NAME = "Ronnie's RetroPrintz";
 
 var PRODUCTS = [
   {
@@ -76,15 +76,72 @@ var PRODUCTS = [
     price: 30,
     summary: "A cover for all versions of the Spectrum Next.",
     points: [
-      "Fits every version of the Spectrum Next",
-      "Black, Purple or White"
+      "Fits every version of the Spectrum Next"
     ],
     art: "next",
     printed: "3D-printed",
     colours: [
       { id: "black", label: "Black", swatch: "#1a1724" },
-      { id: "purple", label: "Purple", swatch: "#5c2d86" },
-      { id: "white", label: "White", swatch: "#f4f1ea" }
+      { id: "white", label: "White", swatch: "#f4f1ea" },
+      { id: "translucent-magenta", label: "Translucent Magenta", swatch: "#e889c8", translucent: true },
+      { id: "solid-magenta", label: "Solid Magenta", swatch: "#c2187a" }
+    ],
+    review: {
+      badge: "Reviewed in Next Annual 2027: 85%",
+      quote: "Expensive? Perhaps, but a lot of work has gone into NextCover. It's an excellent way to protect your favourite 8-bit computer.",
+      credit: "NextMagOS review, Next Annual 2027",
+      image: "images/nextcover-review.jpg",
+      imageAlt: "Next Annual 2027 magazine spread: NextMagOS review of NextCover by Ian Osborne, scored 85 percent"
+    }
+  },
+  {
+    id: "n-go-case",
+    platform: "ngo",
+    name: "N-GO Case",
+    price: 40,
+    postage: "UK postage included",
+    summary: "A Spectrum Next-style case with a rainbow lid, in the standard Spectrum colours plus Translucent Magenta.",
+    points: [
+      "Styled for a Spectrum Next or N-GO setup"
+    ],
+    colours: [
+      { id: "red", label: "Red", swatch: "#d62828" },
+      { id: "yellow", label: "Yellow", swatch: "#f0c808" },
+      { id: "green", label: "Green", swatch: "#2f9e44" },
+      { id: "blue", label: "Blue", swatch: "#1d4ed8" },
+      { id: "translucent-magenta", label: "Translucent Magenta", swatch: "#e889c8", translucent: true, selected: true }
+    ],
+    art: "next",
+    printed: "3D-printed",
+    image: "images/n-go-case-1.jpg",
+    imageAlt: "Purple translucent N-GO Case with the keyboard fitted and the rainbow lid set in front",
+    gallery: [
+      { src: "images/n-go-case-1.jpg", alt: "Purple translucent N-GO Case with the keyboard fitted and the rainbow lid set in front" },
+      { src: "images/n-go-case-2.jpg", alt: "Closed N-GO Case, showing the rainbow N-GO lid and side ports" },
+      { src: "images/n-go-case-3.jpg", alt: "N-GO Case from the rear, showing the power switch and ports" },
+      { src: "images/n-go-case-4.jpg", alt: "N-GO Case from above, rainbow lid with N-GO lettering" },
+      { src: "images/n-go-case-5.jpg", alt: "N-GO Case from the side, showing joystick ports and the rainbow lid" }
+    ]
+  },
+  {
+    id: "sd-cassette",
+    platform: "next",
+    name: "SD Cassette",
+    priceOnRequest: true,
+    summary: "An SD card case shaped like a cassette tape.",
+    points: [
+      "Shaped like a cassette",
+      "Available in purple, yellow, green and blue"
+    ],
+    art: "tape",
+    printed: "3D-printed",
+    image: "images/sd-cassette-purple.jpg",
+    imageAlt: "Purple SD Cassette, an SD card case shaped like a cassette tape",
+    colours: [
+      { id: "purple", label: "Purple", swatch: "#6b3fa0", image: "images/sd-cassette-purple.jpg", imageAlt: "Purple SD Cassette, an SD card case shaped like a cassette tape" },
+      { id: "yellow", label: "Yellow", swatch: "#e6c017", image: "images/sd-cassette-yellow.jpg", imageAlt: "Yellow SD Cassette, an SD card case shaped like a cassette tape" },
+      { id: "green", label: "Green", swatch: "#2f9e44", image: "images/sd-cassette-green.jpg", imageAlt: "Green SD Cassette, an SD card case shaped like a cassette tape" },
+      { id: "blue", label: "Blue", swatch: "#2a6fdb", image: "images/sd-cassette-blue.jpg", imageAlt: "Blue SD Cassette with NextTape lettering, an SD card case shaped like a cassette tape" }
     ]
   },
   {
@@ -475,39 +532,76 @@ var FEATURED_BUNDLE = {
 
   function colourControls(product) {
     if (!product.colours || !product.colours.length) return "";
-    var buttons = product.colours.map(function (colour, index) {
+    var selectedId = null;
+    product.colours.forEach(function (colour) {
+      if (colour.selected) selectedId = colour.id;
+    });
+    if (!selectedId && product.colours[0]) selectedId = product.colours[0].id;
+    var selectedLabel = "";
+    var buttons = product.colours.map(function (colour) {
       var hex = safeHex(colour.swatch);
+      var on = colour.id === selectedId;
+      if (on) selectedLabel = colour.label;
       return (
         '<button type="button" class="chip" data-colour data-label="' + esc(colour.label) +
-        '" data-swatch="' + hex + '" aria-pressed="' + (index === 0 ? "true" : "false") + '">' +
-        '<span class="dot" style="background:' + hex + '" aria-hidden="true"></span>' +
+        '" data-swatch="' + hex + '"' +
+        (colour.image ? ' data-image="' + esc(colour.image) + '" data-image-alt="' + esc(colour.imageAlt || colour.label) + '"' : "") +
+        ' aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="dot' + (colour.translucent ? " translucent" : "") + '" style="background:' + hex + '" aria-hidden="true"></span>' +
         esc(colour.label) + "</button>"
       );
     }).join("");
     return (
       '<div class="chips" role="group" aria-label="Colour for ' + esc(product.name) + '">' + buttons + "</div>" +
-      '<p class="picked" aria-live="polite">Selected colour: <span data-picked>' + esc(product.colours[0].label) + "</span></p>"
+      '<p class="picked" aria-live="polite">Selected colour: <span data-picked>' + esc(selectedLabel || product.colours[0].label) + "</span></p>"
     );
   }
 
+  function productImage(product) {
+    if (product.image) return { src: product.image, alt: product.imageAlt || product.name };
+    return null;
+  }
+
   function mediaMarkup(product) {
-    if (product.image) {
-      return (
-        '<div class="photo">' +
-        '<img src="' + esc(product.image) + '" alt="' + esc(product.imageAlt || product.name) + '" width="1000" height="750" loading="lazy" decoding="async">' +
-        "</div>"
-      );
+    var photo = productImage(product);
+    var gallery = (product.gallery || []).filter(function (item) { return item && item.src; });
+    if (!photo && gallery.length) {
+      photo = { src: gallery[0].src, alt: gallery[0].alt || product.name };
     }
-    return '<div class="art">' + artMarkup(product.art) + "</div>";
+    if (!photo) {
+      return '<div class="art">' + artMarkup(product.art) + "</div>";
+    }
+    var main =
+      '<div class="photo">' +
+      '<img src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '" width="1000" height="750" loading="lazy" decoding="async" data-main-photo>' +
+      "</div>";
+    if (gallery.length > 1) {
+      var thumbs = gallery.map(function (item, index) {
+        return (
+          '<button type="button" class="thumb" data-gallery-src="' + esc(item.src) +
+          '" data-gallery-alt="' + esc(item.alt || product.name) +
+          '" aria-pressed="' + (index === 0 ? "true" : "false") + '" aria-label="Photo ' + (index + 1) + ' of ' + gallery.length + '">' +
+          '<img src="' + esc(item.src) + '" alt="" width="160" height="120" loading="lazy" decoding="async">' +
+          "</button>"
+        );
+      }).join("");
+      return '<div class="gallery">' + main + '<div class="thumbs" role="group" aria-label="More photos of ' + esc(product.name) + '">' + thumbs + "</div></div>";
+    }
+    return main;
   }
 
   function renderProduct(product) {
     var colours = product.colours || [];
-    var swatch = colours.length ? colours[0].swatch : (product.swatch || "#d2bc96");
+    var selectedColourObj = null;
+    colours.forEach(function (colour) { if (colour.selected) selectedColourObj = colour; });
+    var swatch = (selectedColourObj || colours[0] || {}).swatch || product.swatch || "#d2bc96";
+    var requestOnly = product.priceOnRequest || product.comingSoon;
     var badges = '<div class="badge-row">' +
       (product.comingSoon ? '<span class="badge perk">Coming soon</span>' : "") +
+      (product.priceOnRequest ? '<span class="badge perk">Price on request</span>' : "") +
       (product.printed ? '<span class="badge">' + esc(product.printed) + "</span>" : "") +
       (product.perk ? '<span class="badge perk">Free magnet</span>' : "") +
+      (product.review ? '<span class="badge review">' + esc(product.review.badge) + "</span>" : "") +
       "</div>";
     var demo = product.demoUrl
       ? '<p><a class="demo-link" href="' + esc(product.demoUrl) + '" target="_blank" rel="noopener noreferrer">Watch the demo<span class="vh"> (opens YouTube in a new tab)</span></a></p>'
@@ -515,8 +609,25 @@ var FEATURED_BUNDLE = {
     var points = (product.points || []).map(function (point) {
       return "<li>" + esc(point) + "</li>";
     }).join("");
-    var price = product.comingSoon ? "" : '<p class="price">' + pounds(product.price) + "</p>";
-    var actions = product.comingSoon
+    var price = "";
+    if (product.priceOnRequest) {
+      price = '<p class="price request">Price on request</p>';
+    } else if (!product.comingSoon && product.price != null) {
+      price = '<p class="price">' + pounds(product.price) + "</p>" +
+        (product.postage ? '<p class="postage">' + esc(product.postage) + "</p>" : "");
+    }
+    var review = "";
+    if (product.review) {
+      review =
+        '<blockquote class="verdict"><p>' + esc(product.review.quote) + "</p>" +
+        '<p class="credit">' + esc(product.review.credit) + "</p></blockquote>" +
+        (product.review.image
+          ? '<p><button type="button" class="text-link" data-lightbox="' + esc(product.review.image) +
+            '" data-lightbox-alt="' + esc(product.review.imageAlt || product.review.credit) +
+            '" data-lightbox-caption="' + esc(product.review.credit) + '">See the review spread</button></p>'
+          : "");
+    }
+    var actions = requestOnly
       ? '<div class="actions soon-actions">' +
         '<button type="button" class="btn ghost" data-message="' + esc(product.id) + '">Message us</button>' +
         "</div>"
@@ -525,7 +636,7 @@ var FEATURED_BUNDLE = {
         '<button type="button" class="btn ghost" data-message="' + esc(product.id) + '">Message us</button>' +
         "</div>";
     return (
-      '<article class="card' + (product.comingSoon ? " soon" : "") + '" id="product-' + esc(product.id) + '" data-product="' + esc(product.id) + '" style="--swatch:' + safeHex(swatch) + '">' +
+      '<article class="card' + (requestOnly ? " soon" : "") + '" id="product-' + esc(product.id) + '" data-product="' + esc(product.id) + '" style="--swatch:' + safeHex(swatch) + '">' +
       mediaMarkup(product) +
       '<div class="card-body">' +
       badges +
@@ -534,6 +645,7 @@ var FEATURED_BUNDLE = {
       '<p class="summary">' + esc(product.summary) + "</p>" +
       (points ? '<ul class="ticks">' + points + "</ul>" : "") +
       colourControls(product) +
+      review +
       demo +
       actions +
       "</div></article>"
@@ -563,17 +675,28 @@ var FEATURED_BUNDLE = {
   }
 
   function renderHero() {
-    var product = findProduct("comcover");
+    var preferred = ["n-go-case", "next-cover", "comcover"];
+    var product = null;
+    for (var i = 0; i < preferred.length; i += 1) {
+      var candidate = findProduct(preferred[i]);
+      if (candidate && candidate.image) {
+        product = candidate;
+        break;
+      }
+    }
     var slot = document.getElementById("hero-sketch");
-    if (!product || !slot || !product.image) return;
+    if (!product || !slot) return;
     slot.innerHTML =
       '<img src="' + esc(product.image) + '" alt="' + esc(product.imageAlt || product.name) + '" width="1000" height="757">';
+    var caption = document.getElementById("hero-caption");
+    if (caption) caption.textContent = product.name + ", as it appears in the catalogue.";
   }
 
   var RANGES = [
-    { id: "commodore", title: "Commodore", intro: "Covers, a hub, a tape rack and magnets for the C64 and the C64 Ultimate." },
+    { id: "next", title: "Spectrum Next", htmlId: "spectrum-next", intro: "Covers, a hub, racks, an SD cassette and a storage box made to sit with the ZX Spectrum Next." },
+    { id: "ngo", title: "N-GO", htmlId: "n-go", intro: "The N-GO Case, in the standard Spectrum colours plus Translucent Magenta. UK postage is included." },
     { id: "spectrum", title: "ZX Spectrum", intro: "Microdrive-style storage, cassette and cartridge USB bits, and racks for the classic Spectrum." },
-    { id: "next", title: "Spectrum Next", htmlId: "spectrum-next", intro: "Covers, a hub, racks and a storage box made to sit with the ZX Spectrum Next." }
+    { id: "commodore", title: "Commodore", intro: "Covers, a hub, a tape rack and magnets for the C64 and the C64 Ultimate." }
   ];
 
   function renderCatalogue() {
@@ -638,15 +761,41 @@ var FEATURED_BUNDLE = {
     } else {
       product = findProduct(id);
     }
-    if (product && product.image) {
-      thumb.src = product.image;
-      thumb.alt = product.imageAlt || product.name;
+    if (product) {
+      var src = product.image;
+      var alt = product.imageAlt || product.name;
+      if (id && id !== "bundle") {
+        var colourId = selectedColour(id);
+        var colours = product.colours || [];
+        for (var c = 0; c < colours.length; c += 1) {
+          if (colours[c].label === colourId && colours[c].image) {
+            src = colours[c].image;
+            alt = colours[c].imageAlt || alt;
+          }
+        }
+      }
+    }
+    if (product && src) {
+      thumb.src = src;
+      thumb.alt = alt;
       thumb.hidden = false;
     } else {
       thumb.removeAttribute("src");
       thumb.alt = "";
       thumb.hidden = true;
     }
+  }
+
+  function openLightbox(src, alt, caption) {
+    var dialog = document.getElementById("lightbox-dialog");
+    var image = document.getElementById("lightbox-image");
+    var cap = document.getElementById("lightbox-caption");
+    if (!dialog || !image || !src) return;
+    image.src = src;
+    image.alt = alt || "";
+    if (cap) cap.textContent = caption || "";
+    rememberFocus();
+    dialog.showModal();
   }
 
   function rememberFocus() {
@@ -666,10 +815,11 @@ var FEATURED_BUNDLE = {
       }).join(", and ") + ". Total " + pounds(total) + ".";
     } else {
       var product = findProduct(id);
-      if (!product) return;
+      if (!product || product.comingSoon || product.priceOnRequest) return;
       var colour = selectedColour(id);
+      var postage = product.postage ? " " + product.postage + "." : "";
       buyTitle.textContent = product.name;
-      buyDetail.textContent = (colour ? "Colour: " + colour + ". " : "") + "Price: " + pounds(product.price) + ".";
+      buyDetail.textContent = (colour ? "Colour: " + colour + ". " : "") + "Price: " + pounds(product.price) + "." + postage;
     }
     setBuyThumb(id);
     resetBuyForm();
@@ -715,6 +865,32 @@ var FEATURED_BUNDLE = {
       card.style.setProperty("--swatch", safeHex(chip.getAttribute("data-swatch")));
       var picked = card.querySelector("[data-picked]");
       if (picked) picked.textContent = chip.getAttribute("data-label");
+      var nextImage = chip.getAttribute("data-image");
+      if (nextImage) {
+        var mainPhoto = card.querySelector("[data-main-photo]");
+        if (mainPhoto) {
+          mainPhoto.src = nextImage;
+          mainPhoto.alt = chip.getAttribute("data-image-alt") || chip.getAttribute("data-label") || "";
+        }
+      }
+      return;
+    }
+    var thumb = event.target.closest("[data-gallery-src]");
+    if (thumb) {
+      var card = thumb.closest("[data-product]");
+      var mainPhoto = card.querySelector("[data-main-photo]");
+      if (mainPhoto) {
+        mainPhoto.src = thumb.getAttribute("data-gallery-src");
+        mainPhoto.alt = thumb.getAttribute("data-gallery-alt") || "";
+      }
+      card.querySelectorAll("[data-gallery-src]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button === thumb ? "true" : "false");
+      });
+      return;
+    }
+    var light = event.target.closest("[data-lightbox]");
+    if (light) {
+      openLightbox(light.getAttribute("data-lightbox"), light.getAttribute("data-lightbox-alt"), light.getAttribute("data-lightbox-caption"));
       return;
     }
     var buy = event.target.closest("[data-buy]");
@@ -734,7 +910,8 @@ var FEATURED_BUNDLE = {
     });
   });
 
-  [buyDialog, messageDialog].forEach(function (dialog) {
+  var lightboxDialog = document.getElementById("lightbox-dialog");
+  [buyDialog, messageDialog, lightboxDialog].filter(Boolean).forEach(function (dialog) {
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) dialog.close();
     });
