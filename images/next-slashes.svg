@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
+  <g transform="rotate(-28 400 250)">
+    <rect x="80" y="40" width="70" height="420" fill="#00b3e3"/>
+    <rect x="200" y="40" width="70" height="420" fill="#ffd101"/>
+    <rect x="320" y="40" width="70" height="420" fill="#e30613"/>
+    <rect x="440" y="40" width="70" height="420" fill="#00a651"/>
+  </g>
+</svg>

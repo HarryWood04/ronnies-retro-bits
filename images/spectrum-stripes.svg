@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="none">
+  <defs>
+    <pattern id="r" patternUnits="userSpaceOnUse" width="84" height="500" patternTransform="rotate(-32)">
+      <rect width="14" height="500" x="0" fill="#d62828"/>
+      <rect width="14" height="500" x="14" fill="#f0c808"/>
+      <rect width="14" height="500" x="28" fill="#2f9e44"/>
+      <rect width="14" height="500" x="42" fill="#00b3e3"/>
+      <rect width="14" height="500" x="56" fill="#1d4ed8"/>
+      <rect width="14" height="500" x="70" fill="#c026d3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#r)"/>
+</svg>
