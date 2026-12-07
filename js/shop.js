@@ -1,7 +1,48 @@
 /**
- * Shop name, products, prices and the featured pair live here only.
- * Prices are whole pounds. Colour chips use stand-in swatches.
- * Founders uses a gold stand-in, from the warm glow in the ComCover demo.
+ * ============================================================
+ *  SHOP SETTINGS: this is the only block to edit to go live.
+ * ============================================================
+ *  1. Paste one Stripe Payment Link per product into STRIPE_LINKS.
+ *  2. Paste the Web3Forms access key into WEB3FORMS_KEY.
+ *  3. Set SHOP_LIVE to true.
+ *  While SHOP_LIVE is false the shop stays a demo: nothing is paid and
+ *  nothing is sent, and the concept banner stays on.
+ */
+var SHOP_LIVE = false;
+
+/** One Payment Link (https://buy.stripe.com/...) per product. Empty = not set up. */
+var STRIPE_LINKS = {
+  "comcover": "",
+  "comcover-lite": "",
+  "comhub": "",
+  "comrack": "",
+  "breadbin-magnet": "",
+  "bundle": "",                      // ComCover 64 + ComHub 64 pair
+  "next-cover": "",
+  "nexthub": "",
+  "nextrack": "",
+  "sd-cassette-without-case": "",    // SD Cassette, £6
+  "sd-cassette-with-case": "",       // SD Cassette with clear case, £7
+  "n-go-case": "",
+  "microdrive": "",
+  "microdrive-2": "",
+  "the-tape": "",
+  "rom-cartridge": ""
+};
+
+/** Web3Forms access key for enquiries. Empty = no form posting. */
+var WEB3FORMS_KEY = "";
+
+/** Where enquiries and the email fallback go. */
+var CONTACT_EMAIL = "retroprintz@icloud.com";
+
+/** Optional: Ronnie's Facebook Messenger link (https://m.me/...). Empty = shown as text. */
+var MESSENGER_URL = "";
+
+/**
+ * Shop name, products and prices live below.
+ * Prices are whole pounds unless Ronnie gives a price with pence.
+ * Colour chips use stand-in swatches.
  */
 var SHOP_NAME = "Ronnie's RetroPrintz";
 
@@ -102,8 +143,12 @@ var PRODUCTS = [
     postage: "UK postage included",
     summary: "A Spectrum Next-style case with a rainbow lid, in the standard Spectrum colours plus Translucent Magenta.",
     points: [
-      "Styled for a Spectrum Next or N-GO setup"
+      "Styled for a Spectrum Next or N-GO setup",
+      "Easy 5-piece no-screw assembly",
+      "Retractable feet underside",
+      "Square cover option"
     ],
+    photoNote: "The photos show a purple translucent finish.",
     colours: [
       { id: "red", label: "Red", swatch: "#d62828" },
       { id: "yellow", label: "Yellow", swatch: "#f0c808" },
@@ -127,38 +172,62 @@ var PRODUCTS = [
     id: "sd-cassette",
     platform: "next",
     name: "SD Cassette",
-    priceOnRequest: true,
+    price: 6,
     summary: "An SD card case shaped like a cassette tape.",
     points: [
       "Shaped like a cassette",
-      "Available in purple, yellow, green and blue"
+      "Eight colours",
+      "With or without a clear case"
     ],
     art: "tape",
     printed: "3D-printed",
     image: "images/sd-cassette-purple.jpg",
     imageAlt: "Purple SD Cassette, an SD card case shaped like a cassette tape",
+    photoNote: "Photos show Purple, Yellow, Green and Blue.",
+    options: [
+      {
+        id: "case",
+        label: "Case",
+        choices: [
+          { id: "without", label: "Without case", price: 6, linkKey: "sd-cassette-without-case" },
+          { id: "with", label: "With clear case", price: 7, linkKey: "sd-cassette-with-case" }
+        ]
+      }
+    ],
     colours: [
       { id: "purple", label: "Purple", swatch: "#6b3fa0", image: "images/sd-cassette-purple.jpg", imageAlt: "Purple SD Cassette, an SD card case shaped like a cassette tape" },
       { id: "yellow", label: "Yellow", swatch: "#e6c017", image: "images/sd-cassette-yellow.jpg", imageAlt: "Yellow SD Cassette, an SD card case shaped like a cassette tape" },
       { id: "green", label: "Green", swatch: "#2f9e44", image: "images/sd-cassette-green.jpg", imageAlt: "Green SD Cassette, an SD card case shaped like a cassette tape" },
-      { id: "blue", label: "Blue", swatch: "#2a6fdb", image: "images/sd-cassette-blue.jpg", imageAlt: "Blue SD Cassette with NextTape lettering, an SD card case shaped like a cassette tape" }
+      { id: "blue", label: "Blue", swatch: "#2a6fdb", image: "images/sd-cassette-blue.jpg", imageAlt: "Blue SD Cassette with NextTape lettering, an SD card case shaped like a cassette tape" },
+      { id: "red", label: "Red", swatch: "#d62828" },
+      { id: "black", label: "Black", swatch: "#1a1724" },
+      { id: "cyan", label: "Cyan", swatch: "#00b3e3" },
+      { id: "white", label: "White", swatch: "#f4f1ea" }
     ]
   },
   {
-    id: "white-microdrive",
+    id: "microdrive",
     platform: "spectrum",
     image: "images/white-microdrive.jpg",
-    imageAlt: "The White Microdrive with a rainbow stripe, a USB stick inserted, and its packaging box",
-    name: "The White Microdrive",
+    imageAlt: "The Microdrive in white with a rainbow stripe, a USB stick inserted, and its packaging box",
+    photoNote: "The photo shows the White finish.",
+    name: "The Microdrive",
     price: 35,
     summary: "Microdrive-style retro USB storage.",
     points: [
       "Styled like a classic Microdrive",
-      "The white finish"
+      "Includes USB cable",
+      "Includes 8GB USB stick with wristband",
+      "Rubber feet underside, exactly like the original Microdrive"
     ],
     art: "microdrive",
     printed: "3D-printed shell",
-    swatch: "#f7f4ee"
+    colours: [
+      { id: "white", label: "White", swatch: "#f7f4ee" },
+      { id: "black", label: "Black", swatch: "#1a1724" },
+      { id: "red", label: "Red", swatch: "#d62828" },
+      { id: "green", label: "Green", swatch: "#2f9e44" }
+    ]
   },
   {
     id: "microdrive-2",
@@ -167,7 +236,7 @@ var PRODUCTS = [
     price: 65,
     summary: "Retro Microdrive-style device.",
     points: [
-      "A separate model from the White Microdrive",
+      "A separate model from The Microdrive",
       "Microdrive styling for the desk"
     ],
     art: "microdrive2",
@@ -270,26 +339,50 @@ var PRODUCTS = [
   {
     id: "nexthub",
     platform: "next",
-    comingSoon: true,
     name: "NextHub",
+    price: 33.5,
+    postage: "UK postage included",
     summary: "A hub accessory for the ZX Spectrum Next.",
-    points: ["Styled to match the Spectrum Next", "Slide-out storage"],
+    points: [
+      "Styled to match the Spectrum Next",
+      "Front facing spring loaded robust SD slot",
+      "Retractable feet underside",
+      "Extendable cable"
+    ],
     art: "hub",
     printed: "3D-printed",
     image: "images/nexthub.jpg",
-    imageAlt: "The NextHub in purple with rainbow stripes"
+    imageAlt: "The NextHub in purple with rainbow stripes",
+    photoNote: "The photo shows one colour.",
+    colours: [
+      { id: "black", label: "Black", swatch: "#1a1724" },
+      { id: "white", label: "White", swatch: "#f4f1ea" },
+      { id: "solid-magenta", label: "Solid Magenta", swatch: "#c2187a" },
+      { id: "translucent-magenta", label: "Translucent Magenta", swatch: "#e889c8", translucent: true, selected: true }
+    ]
   },
   {
     id: "nextrack",
     platform: "next",
-    comingSoon: true,
     name: "NextRack",
+    price: 27,
+    postage: "UK postage included",
     summary: "A rack to organise and display a Spectrum Next setup.",
-    points: ["Holds ZX Spectrum Next game cassettes", "Sits with the machine"],
+    points: [
+      "Holds ZX Spectrum Next game cassettes",
+      "Sits with the machine",
+      "Retractable lower foot"
+    ],
     art: "rack",
     printed: "3D-printed",
     image: "images/nextrack.jpg",
-    imageAlt: "A black NextRack loaded with ZX Spectrum Next game cassettes"
+    imageAlt: "A black NextRack loaded with ZX Spectrum Next game cassettes",
+    photoNote: "The photo shows the Black finish.",
+    colours: [
+      { id: "black", label: "Black", swatch: "#1a1724" },
+      { id: "solid-magenta", label: "Solid Magenta", swatch: "#c2187a" },
+      { id: "translucent-magenta", label: "Translucent Magenta", swatch: "#e889c8", translucent: true }
+    ]
   },
   {
     id: "nextrack-expansion",
@@ -317,18 +410,6 @@ var PRODUCTS = [
   }
 ];
 
-
-/** Extra names from the public HW3D retro computing page — coming soon, not priced here. */
-var HW3D_EXAMPLES = [
-  { name: "NextHub", note: "A hub accessory for the ZX Spectrum Next." },
-  { name: "NextRack", note: "A rack to organise and display a Spectrum Next setup." },
-  { name: "NextRack Expansion", note: "Extra capacity for the NextRack." },
-  { name: "NextBox", note: "A storage and transport box for the Spectrum Next and its accessories." },
-  { name: "SpecRack", note: "A rack for a ZX Spectrum setup." },
-  { name: "SpecRack Expansion", note: "Extra capacity for the SpecRack." },
-  { name: "ComRack Expansion", note: "Extra capacity for the ComRack." }
-];
-
 var FEATURED_BUNDLE = {
   title: "Cover and hub",
   productIds: ["comcover", "comhub"],
@@ -336,24 +417,12 @@ var FEATURED_BUNDLE = {
 };
 
 (function () {
-  var buyDialog = document.getElementById("buy-dialog");
-  var messageDialog = document.getElementById("message-dialog");
-  var buyTitle = document.getElementById("buy-title");
-  var buyDetail = document.getElementById("buy-detail");
-  var messageContext = document.getElementById("message-context");
-  var messageForm = document.getElementById("message-form");
-  var messageResult = document.getElementById("message-result");
-  var resultTitle = document.getElementById("result-title");
-  var buyForm = document.getElementById("buy-form");
-  var buyResult = document.getElementById("buy-result");
-  var buyResultTitle = document.getElementById("buy-result-title");
-  var buyCheckout = document.getElementById("buy-checkout");
-  var lastFocus = null;
-  var aboutId = "general";
-  var restoreFocus = true;
+  "use strict";
 
-  function pounds(amount) {
-    return "£" + String(Math.round(Number(amount)));
+  function isLive() { return SHOP_LIVE === true; }
+
+  function safeUrl(value) {
+    return typeof value === "string" && /^https:\/\/[^\s]+$/.test(value) ? value : "";
   }
 
   function esc(value) {
@@ -361,6 +430,61 @@ var FEATURED_BUNDLE = {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
+
+  function pounds(amount) {
+    var n = Number(amount);
+    return "£" + (Math.round(n) === n ? String(n) : n.toFixed(2));
+  }
+
+  /* ---------- shared bits, run on every page ---------- */
+  function fillShared() {
+    document.querySelectorAll("[data-shop-name]").forEach(function (el) {
+      el.textContent = SHOP_NAME;
+    });
+    document.querySelectorAll("[data-contact-email]").forEach(function (el) {
+      el.textContent = CONTACT_EMAIL;
+      el.setAttribute("href", "mailto:" + CONTACT_EMAIL);
+    });
+    var messenger = safeUrl(MESSENGER_URL);
+    document.querySelectorAll("[data-messenger]").forEach(function (el) {
+      if (messenger) {
+        el.innerHTML = '<a href="' + esc(messenger) + '" target="_blank" rel="noopener noreferrer">Facebook Messenger<span class="vh"> (opens in a new tab)</span></a>';
+      }
+    });
+    var live = isLive();
+    document.querySelectorAll(".concept, [data-demo-only]").forEach(function (el) { el.hidden = live; });
+    document.querySelectorAll("[data-live-only]").forEach(function (el) { el.hidden = !live; });
+  }
+
+  fillShared();
+
+  var catalogueRoot = document.getElementById("catalogue-root");
+  if (!catalogueRoot) return; // static pages stop here
+
+  document.title = SHOP_NAME;
+
+  var buyDialog = document.getElementById("buy-dialog");
+  var messageDialog = document.getElementById("message-dialog");
+  var lightboxDialog = document.getElementById("lightbox-dialog");
+  var buyTitle = document.getElementById("buy-title");
+  var buyDetail = document.getElementById("buy-detail");
+  var buyLiveNote = document.getElementById("buy-live-note");
+  var buyForm = document.getElementById("buy-form");
+  var buyResult = document.getElementById("buy-result");
+  var buyResultTitle = document.getElementById("buy-result-title");
+  var buyResultText = document.getElementById("buy-result-text");
+  var buyCheckout = document.getElementById("buy-checkout");
+  var messageContext = document.getElementById("message-context");
+  var messageForm = document.getElementById("message-form");
+  var messageResult = document.getElementById("message-result");
+  var resultTitle = document.getElementById("result-title");
+  var resultText = document.getElementById("result-text");
+  var resultMailto = document.getElementById("result-mailto");
+  var messageMailto = document.getElementById("message-mailto");
+  var submitButton = document.getElementById("message-submit");
+  var lastFocus = null;
+  var aboutId = "general";
+  var currentBuy = null;
 
   function safeHex(value) {
     return /^#[0-9a-fA-F]{6}$/.test(value) ? value : "#d2bc96";
@@ -371,6 +495,14 @@ var FEATURED_BUNDLE = {
       if (PRODUCTS[i].id === id) return PRODUCTS[i];
     }
     return null;
+  }
+
+  function bundleItems() {
+    return FEATURED_BUNDLE.productIds.map(findProduct).filter(Boolean);
+  }
+
+  function bundleTotal() {
+    return bundleItems().reduce(function (sum, item) { return sum + item.price; }, 0);
   }
 
   function svg(inner) {
@@ -543,7 +675,7 @@ var FEATURED_BUNDLE = {
       var on = colour.id === selectedId;
       if (on) selectedLabel = colour.label;
       return (
-        '<button type="button" class="chip" data-colour data-label="' + esc(colour.label) +
+        '<button type="button" class="chip" data-colour data-colour-id="' + esc(colour.id) + '" data-label="' + esc(colour.label) +
         '" data-swatch="' + hex + '"' +
         (colour.image ? ' data-image="' + esc(colour.image) + '" data-image-alt="' + esc(colour.imageAlt || colour.label) + '"' : "") +
         ' aria-pressed="' + (on ? "true" : "false") + '">' +
@@ -554,6 +686,24 @@ var FEATURED_BUNDLE = {
     return (
       '<div class="chips" role="group" aria-label="Colour for ' + esc(product.name) + '">' + buttons + "</div>" +
       '<p class="picked" aria-live="polite">Selected colour: <span data-picked>' + esc(selectedLabel || product.colours[0].label) + "</span></p>"
+    );
+  }
+
+  /** One option group per product (for example the SD Cassette case). */
+  function optionControls(product) {
+    var group = (product.options || [])[0];
+    if (!group) return "";
+    var buttons = group.choices.map(function (choice, index) {
+      return (
+        '<button type="button" class="chip" data-option="' + esc(group.id) + '" data-choice="' + esc(choice.id) +
+        '" data-label="' + esc(choice.label) + '" data-price="' + esc(choice.price) +
+        '" aria-pressed="' + (index === 0 ? "true" : "false") + '">' +
+        esc(choice.label) + " · " + pounds(choice.price) + "</button>"
+      );
+    }).join("");
+    return (
+      '<p class="option-label">' + esc(group.label) + "</p>" +
+      '<div class="chips options" role="group" aria-label="' + esc(group.label) + " option for " + esc(product.name) + '">' + buttons + "</div>"
     );
   }
 
@@ -580,7 +730,7 @@ var FEATURED_BUNDLE = {
         return (
           '<button type="button" class="thumb" data-gallery-src="' + esc(item.src) +
           '" data-gallery-alt="' + esc(item.alt || product.name) +
-          '" aria-pressed="' + (index === 0 ? "true" : "false") + '" aria-label="Photo ' + (index + 1) + ' of ' + gallery.length + '">' +
+          '" aria-pressed="' + (index === 0 ? "true" : "false") + '" aria-label="Photo ' + (index + 1) + " of " + gallery.length + '">' +
           '<img src="' + esc(item.src) + '" alt="" width="160" height="120" loading="lazy" decoding="async">' +
           "</button>"
         );
@@ -595,10 +745,9 @@ var FEATURED_BUNDLE = {
     var selectedColourObj = null;
     colours.forEach(function (colour) { if (colour.selected) selectedColourObj = colour; });
     var swatch = (selectedColourObj || colours[0] || {}).swatch || product.swatch || "#d2bc96";
-    var requestOnly = product.priceOnRequest || product.comingSoon;
+    var soon = !!product.comingSoon;
     var badges = '<div class="badge-row">' +
-      (product.comingSoon ? '<span class="badge perk">Coming soon</span>' : "") +
-      (product.priceOnRequest ? '<span class="badge perk">Price on request</span>' : "") +
+      (soon ? '<span class="badge perk">Coming soon</span>' : "") +
       (product.printed ? '<span class="badge">' + esc(product.printed) + "</span>" : "") +
       (product.perk ? '<span class="badge perk">Free magnet</span>' : "") +
       (product.review ? '<span class="badge review">' + esc(product.review.badge) + "</span>" : "") +
@@ -610,10 +759,8 @@ var FEATURED_BUNDLE = {
       return "<li>" + esc(point) + "</li>";
     }).join("");
     var price = "";
-    if (product.priceOnRequest) {
-      price = '<p class="price request">Price on request</p>';
-    } else if (!product.comingSoon && product.price != null) {
-      price = '<p class="price">' + pounds(product.price) + "</p>" +
+    if (!soon && product.price != null) {
+      price = '<p class="price" data-price-display>' + pounds(product.price) + "</p>" +
         (product.postage ? '<p class="postage">' + esc(product.postage) + "</p>" : "");
     }
     var review = "";
@@ -627,7 +774,7 @@ var FEATURED_BUNDLE = {
             '" data-lightbox-caption="' + esc(product.review.credit) + '">See the review spread</button></p>'
           : "");
     }
-    var actions = requestOnly
+    var actions = soon
       ? '<div class="actions soon-actions">' +
         '<button type="button" class="btn ghost" data-message="' + esc(product.id) + '">Message us</button>' +
         "</div>"
@@ -636,7 +783,7 @@ var FEATURED_BUNDLE = {
         '<button type="button" class="btn ghost" data-message="' + esc(product.id) + '">Message us</button>' +
         "</div>";
     return (
-      '<article class="card' + (requestOnly ? " soon" : "") + '" id="product-' + esc(product.id) + '" data-product="' + esc(product.id) + '" style="--swatch:' + safeHex(swatch) + '">' +
+      '<article class="card' + (soon ? " soon" : "") + '" id="product-' + esc(product.id) + '" data-product="' + esc(product.id) + '" style="--swatch:' + safeHex(swatch) + '">' +
       mediaMarkup(product) +
       '<div class="card-body">' +
       badges +
@@ -644,7 +791,9 @@ var FEATURED_BUNDLE = {
       price +
       '<p class="summary">' + esc(product.summary) + "</p>" +
       (points ? '<ul class="ticks">' + points + "</ul>" : "") +
+      optionControls(product) +
       colourControls(product) +
+      (product.photoNote ? '<p class="photo-note">' + esc(product.photoNote) + "</p>" : "") +
       review +
       demo +
       actions +
@@ -652,26 +801,41 @@ var FEATURED_BUNDLE = {
     );
   }
 
-  function selectedColour(id) {
-    var card = document.querySelector('[data-product="' + id + '"]');
-    if (!card) return "";
-    var pressed = card.querySelector('[data-colour][aria-pressed="true"]');
-    return pressed ? pressed.getAttribute("data-label") : "";
+  /* ---------- reading what a shopper has picked on a card ---------- */
+  function cardOf(id) {
+    return document.querySelector('[data-product="' + id + '"]');
   }
 
-  function fillNameAndPrice() {
-    document.querySelectorAll("[data-shop-name]").forEach(function (el) {
-      el.textContent = SHOP_NAME;
-    });
-    document.title = SHOP_NAME;
-    document.querySelectorAll("[data-name-for]").forEach(function (el) {
-      var product = findProduct(el.getAttribute("data-name-for"));
-      if (product) el.textContent = product.name;
-    });
-    document.querySelectorAll("[data-price-for]").forEach(function (el) {
-      var product = findProduct(el.getAttribute("data-price-for"));
-      if (product) el.textContent = pounds(product.price);
-    });
+  function selectedColourObj(id) {
+    var card = cardOf(id);
+    var product = findProduct(id);
+    if (!card || !product) return null;
+    var pressed = card.querySelector('[data-colour][aria-pressed="true"]');
+    if (!pressed) return null;
+    var colourId = pressed.getAttribute("data-colour-id");
+    var list = product.colours || [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (list[i].id === colourId) return list[i];
+    }
+    return null;
+  }
+
+  function selectedColour(id) {
+    var colour = selectedColourObj(id);
+    return colour ? colour.label : "";
+  }
+
+  function selectedChoice(id) {
+    var card = cardOf(id);
+    var product = findProduct(id);
+    if (!card || !product || !product.options || !product.options[0]) return null;
+    var pressed = card.querySelector('[data-option][aria-pressed="true"]');
+    if (!pressed) return null;
+    var choices = product.options[0].choices;
+    for (var i = 0; i < choices.length; i += 1) {
+      if (choices[i].id === pressed.getAttribute("data-choice")) return choices[i];
+    }
+    return null;
   }
 
   function renderHero() {
@@ -693,23 +857,39 @@ var FEATURED_BUNDLE = {
   }
 
   var RANGES = [
-    { id: "next", title: "Spectrum Next", htmlId: "spectrum-next", intro: "Covers, a hub, racks, an SD cassette and a storage box made to sit with the ZX Spectrum Next." },
-    { id: "ngo", title: "N-GO", htmlId: "n-go", intro: "The N-GO Case, in the standard Spectrum colours plus Translucent Magenta. UK postage is included." },
-    { id: "spectrum", title: "ZX Spectrum", intro: "Microdrive-style storage, cassette and cartridge USB bits, and racks for the classic Spectrum." },
-    { id: "commodore", title: "Commodore", intro: "Covers, a hub, a tape rack and magnets for the C64 and the C64 Ultimate." }
+    {
+      id: "next", title: "Spectrum Next", htmlId: "spectrum-next",
+      intro: "Covers, a hub, racks, SD cassettes and a storage box made to sit with the ZX Spectrum Next.",
+      logo: { src: "images/sinclair-next-logo.jpg", alt: "Sinclair ZX Spectrum Next", width: 258, height: 65 }
+    },
+    {
+      id: "ngo", title: "N-GO", htmlId: "n-go",
+      intro: "The N-GO Case, in the standard Spectrum colours plus Translucent Magenta. UK postage is included."
+    },
+    {
+      id: "spectrum", title: "ZX Spectrum",
+      intro: "Microdrive-style storage, cassette and cartridge USB bits, and racks for the classic Spectrum.",
+      logo: { src: "images/sinclair-spectrum-logo.jpg", alt: "Sinclair ZX Spectrum", width: 312, height: 117 }
+    },
+    {
+      id: "commodore", title: "Commodore",
+      intro: "Covers, a hub, a tape rack and magnets for the C64 and the C64 Ultimate."
+    }
   ];
 
   function renderCatalogue() {
-    var root = document.getElementById("catalogue-root");
-    if (!root) return;
-    root.innerHTML = RANGES.map(function (range) {
+    catalogueRoot.innerHTML = RANGES.map(function (range) {
       var items = PRODUCTS.filter(function (product) { return product.platform === range.id; });
       if (!items.length) return "";
       var sectionId = range.htmlId || range.id;
       var grid = items.map(renderProduct).join("");
       var bundle = range.id === "commodore" ? '<article class="panel examples" id="bundle-slot" aria-labelledby="bundle-title"></article>' : "";
+      var logo = range.logo
+        ? '<img class="range-logo" src="' + esc(range.logo.src) + '" alt="' + esc(range.logo.alt) + '" width="' + range.logo.width + '" height="' + range.logo.height + '" loading="lazy" decoding="async">'
+        : "";
       return (
         '<section class="range-block" id="' + esc(sectionId) + '" aria-labelledby="' + esc(sectionId) + '-title">' +
+        logo +
         '<h3 class="range-title" id="' + esc(sectionId) + '-title">' + esc(range.title) + "</h3>" +
         '<p class="section-intro">' + esc(range.intro) + "</p>" +
         '<div class="grid">' + grid + "</div>" +
@@ -721,61 +901,46 @@ var FEATURED_BUNDLE = {
 
   function renderBundle() {
     var slot = document.getElementById("bundle-slot");
-    var items = FEATURED_BUNDLE.productIds.map(findProduct).filter(Boolean);
+    var items = bundleItems();
     if (!slot || items.length < 2) return;
-    var total = items.reduce(function (sum, item) { return sum + item.price; }, 0);
     slot.innerHTML =
       '<h3 id="bundle-title">Often bought together</h3>' +
       "<p>" + esc(FEATURED_BUNDLE.blurb) + "</p>" +
       "<p><strong>" + esc(FEATURED_BUNDLE.title) + "</strong></p>" +
-      "<ul class=\"bundle-list\">" +
+      '<ul class="bundle-list">' +
       items.map(function (item) {
-        return "<li><a href=\"#product-" + esc(item.id) + "\">" + esc(item.name) + "</a><span>" + pounds(item.price) + "</span></li>";
+        return '<li><a href="#product-' + esc(item.id) + '">' + esc(item.name) + "</a><span>" + pounds(item.price) + "</span></li>";
       }).join("") +
       "</ul>" +
-      '<p class="price">' + pounds(total) + "</p>" +
+      '<p class="price">' + pounds(bundleTotal()) + "</p>" +
       '<div class="actions">' +
       '<button type="button" class="btn primary" data-buy="bundle">Buy now</button>' +
       '<button type="button" class="btn ghost" data-message="bundle">Message us</button>' +
       "</div>";
   }
 
-  function resetMessageForm() {
-    messageForm.reset();
-    messageForm.hidden = false;
-    messageResult.hidden = true;
-  }
-
-  function resetBuyForm() {
-    if (buyForm) buyForm.hidden = false;
-    if (buyResult) buyResult.hidden = true;
-  }
-
+  /* ---------- Buy now ---------- */
   function setBuyThumb(id) {
     var thumb = document.getElementById("buy-thumb");
     if (!thumb) return;
     var product = null;
+    var src = "";
+    var alt = "";
     if (id === "bundle") {
-      var items = FEATURED_BUNDLE.productIds.map(findProduct).filter(function (item) { return item && item.image; });
-      product = items[0] || null;
+      product = bundleItems().filter(function (item) { return item.image; })[0] || null;
     } else {
       product = findProduct(id);
     }
     if (product) {
-      var src = product.image;
-      var alt = product.imageAlt || product.name;
-      if (id && id !== "bundle") {
-        var colourId = selectedColour(id);
-        var colours = product.colours || [];
-        for (var c = 0; c < colours.length; c += 1) {
-          if (colours[c].label === colourId && colours[c].image) {
-            src = colours[c].image;
-            alt = colours[c].imageAlt || alt;
-          }
-        }
+      src = product.image;
+      alt = product.imageAlt || product.name;
+      var colour = id === "bundle" ? null : selectedColourObj(id);
+      if (colour && colour.image) {
+        src = colour.image;
+        alt = colour.imageAlt || alt;
       }
     }
-    if (product && src) {
+    if (src) {
       thumb.src = src;
       thumb.alt = alt;
       thumb.hidden = false;
@@ -786,40 +951,58 @@ var FEATURED_BUNDLE = {
     }
   }
 
-  function openLightbox(src, alt, caption) {
-    var dialog = document.getElementById("lightbox-dialog");
-    var image = document.getElementById("lightbox-image");
-    var cap = document.getElementById("lightbox-caption");
-    if (!dialog || !image || !src) return;
-    image.src = src;
-    image.alt = alt || "";
-    if (cap) cap.textContent = caption || "";
-    rememberFocus();
-    dialog.showModal();
-  }
-
   function rememberFocus() {
     var active = document.activeElement;
     if (active && active.closest && active.closest("dialog")) return;
     lastFocus = active;
   }
 
+  function slug(value) {
+    return String(value).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 190);
+  }
+
+  /** Stripe's client_reference_id allows letters, numbers, dashes and underscores only. */
+  function withReference(link, reference) {
+    return link + (link.indexOf("?") === -1 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(reference);
+  }
+
   function openBuy(id) {
+    var link = "";
+    var reference = "";
+    var hasColours = false;
     aboutId = id || "general";
     if (id === "bundle") {
-      var items = FEATURED_BUNDLE.productIds.map(findProduct).filter(Boolean);
-      var total = items.reduce(function (sum, item) { return sum + item.price; }, 0);
+      var items = bundleItems();
       buyTitle.textContent = FEATURED_BUNDLE.title;
       buyDetail.textContent = items.map(function (item) {
         return item.name + ", " + pounds(item.price);
-      }).join(", and ") + ". Total " + pounds(total) + ".";
+      }).join(", and ") + ". Total " + pounds(bundleTotal()) + ".";
+      link = safeUrl(STRIPE_LINKS.bundle);
+      reference = "bundle";
+      hasColours = items.some(function (item) { return item.colours && item.colours.length; });
     } else {
       var product = findProduct(id);
-      if (!product || product.comingSoon || product.priceOnRequest) return;
-      var colour = selectedColour(id);
-      var postage = product.postage ? " " + product.postage + "." : "";
+      if (!product || product.comingSoon) return;
+      var colour = selectedColourObj(id);
+      var choice = selectedChoice(id);
+      var price = choice ? choice.price : product.price;
+      var parts = [];
+      if (colour) parts.push("Colour: " + colour.label + ".");
+      if (choice) parts.push(choice.label + ".");
+      parts.push("Price: " + pounds(price) + (product.postage ? ", " + product.postage.toLowerCase() : "") + ".");
       buyTitle.textContent = product.name;
-      buyDetail.textContent = (colour ? "Colour: " + colour + ". " : "") + "Price: " + pounds(product.price) + "." + postage;
+      buyDetail.textContent = parts.join(" ");
+      link = safeUrl(STRIPE_LINKS[choice ? choice.linkKey : id]);
+      reference = slug([id, colour && colour.id, choice && choice.id].filter(Boolean).join("-"));
+      hasColours = !!colour;
+    }
+    currentBuy = { link: link, reference: reference };
+    if (buyLiveNote) {
+      var showLive = isLive() && !!link;
+      buyLiveNote.hidden = !showLive;
+      buyLiveNote.textContent = hasColours
+        ? "Payment is taken by Stripe on the next page. You will pick or confirm your colour at checkout."
+        : "Payment is taken by Stripe on the next page.";
     }
     setBuyThumb(id);
     resetBuyForm();
@@ -827,33 +1010,198 @@ var FEATURED_BUNDLE = {
     buyDialog.showModal();
   }
 
-  function openMessage(id) {
-    aboutId = id || "general";
-    var sentence = "A general question about the shop.";
-    if (id === "bundle") {
-      sentence = "About the cover and hub, bought together.";
-    } else {
-      var product = findProduct(id);
-      if (product) {
-        var colour = selectedColour(id);
-        sentence = "About " + product.name + (colour ? ", " + colour : "") + ".";
+  function resetBuyForm() {
+    if (buyForm) buyForm.hidden = false;
+    if (buyResult) buyResult.hidden = true;
+  }
+
+  function showBuyResult(title, text) {
+    buyResultTitle.textContent = title;
+    buyResultText.textContent = text;
+    buyForm.hidden = true;
+    buyResult.hidden = false;
+    buyResultTitle.focus();
+  }
+
+  function checkout() {
+    if (!currentBuy) return;
+    if (isLive()) {
+      if (currentBuy.link) {
+        window.location.assign(withReference(currentBuy.link, currentBuy.reference));
+        return;
       }
+      showBuyResult("Online checkout is not available for this item yet", "Please use Message us and we will help.");
+      return;
     }
-    messageContext.textContent = sentence;
-    resetMessageForm();
+    showBuyResult("No order was placed", "This is a demo, so no payment was taken.");
+  }
+
+  /* ---------- Message us ---------- */
+  function productLabel(id) {
+    if (id === "general") return "General question";
+    if (id === "bundle") return "Cover and hub (ComCover 64 + ComHub 64)";
+    var product = findProduct(id);
+    return product ? product.name : "General question";
+  }
+
+  function fillMessageProducts() {
+    var select = document.getElementById("sender-product");
+    if (!select) return;
+    var html = '<option value="general">General question</option>' +
+      '<option value="bundle">' + esc(productLabel("bundle")) + "</option>";
+    RANGES.forEach(function (range) {
+      var items = PRODUCTS.filter(function (product) { return product.platform === range.id; });
+      if (!items.length) return;
+      html += '<optgroup label="' + esc(range.title) + '">' + items.map(function (product) {
+        return '<option value="' + esc(product.id) + '">' + esc(product.name) + "</option>";
+      }).join("") + "</optgroup>";
+    });
+    select.innerHTML = html;
+  }
+
+  function fillMessageColours(productId, preselect) {
+    var row = document.getElementById("sender-colour-row");
+    var select = document.getElementById("sender-colour");
+    var product = findProduct(productId);
+    if (!row || !select) return;
+    if (!product || !product.colours || !product.colours.length) {
+      select.innerHTML = "";
+      row.hidden = true;
+      return;
+    }
+    select.innerHTML = '<option value="">Not chosen yet</option>' +
+      product.colours.map(function (colour) {
+        return '<option value="' + esc(colour.label) + '">' + esc(colour.label) + "</option>";
+      }).join("") +
+      '<option value="Another colour">Another colour (say which in your message)</option>';
+    select.value = preselect || "";
+    if (select.value !== (preselect || "")) select.value = "";
+    row.hidden = false;
+  }
+
+  function readMessage() {
+    var colourRow = document.getElementById("sender-colour-row");
+    return {
+      name: document.getElementById("sender-name").value.trim(),
+      email: document.getElementById("sender-email").value.trim(),
+      product: document.getElementById("sender-product").value,
+      colour: colourRow && !colourRow.hidden ? document.getElementById("sender-colour").value : "",
+      message: document.getElementById("sender-note").value.trim(),
+      botcheck: document.getElementById("sender-botcheck").checked
+    };
+  }
+
+  function buildMailto(data) {
+    var subject = "Enquiry: " + productLabel(data.product);
+    var lines = ["Product: " + productLabel(data.product)];
+    if (data.colour) lines.push("Colour: " + data.colour);
+    if (data.name) lines.push("Name: " + data.name);
+    if (data.email) lines.push("Email: " + data.email);
+    lines.push("");
+    lines.push(data.message || "");
+    return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function refreshMailtoLink() {
+    if (messageMailto) messageMailto.setAttribute("href", buildMailto(readMessage()));
+  }
+
+  function openMessage(id) {
+    var target = id || "general";
+    aboutId = target;
+    var select = document.getElementById("sender-product");
+    select.value = target;
+    if (select.value !== target) select.value = "general";
+    fillMessageColours(select.value, select.value === "general" || select.value === "bundle" ? "" : selectedColour(select.value));
+    if (select.value === "general") {
+      messageContext.textContent = "A general question about the shop.";
+    } else if (select.value === "bundle") {
+      messageContext.textContent = "About the cover and hub pair.";
+    } else {
+      messageContext.textContent = "About: " + productLabel(select.value) + ".";
+    }
+    refreshMailtoLink();
     rememberFocus();
-    if (buyDialog.open) {
-      restoreFocus = false;
-      buyDialog.close();
-      restoreFocus = true;
-    }
     messageDialog.showModal();
   }
 
-  fillNameAndPrice();
+  function resetMessageForm() {
+    messageForm.reset();
+    messageForm.hidden = false;
+    messageResult.hidden = true;
+    if (submitButton) submitButton.disabled = false;
+  }
+
+  function showMessageResult(title, text, mailtoHref) {
+    resultTitle.textContent = title;
+    resultText.textContent = text;
+    if (resultMailto) {
+      if (mailtoHref) {
+        resultMailto.setAttribute("href", mailtoHref);
+        resultMailto.hidden = false;
+      } else {
+        resultMailto.hidden = true;
+      }
+    }
+    messageForm.hidden = true;
+    messageResult.hidden = false;
+    resultTitle.focus();
+  }
+
+  function sendWithWeb3Forms(data) {
+    var mailto = buildMailto(data);
+    if (submitButton) submitButton.disabled = true;
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Enquiry: " + productLabel(data.product),
+        from_name: SHOP_NAME + " website",
+        name: data.name,
+        email: data.email,
+        product: productLabel(data.product),
+        colour: data.colour,
+        message: data.message,
+        botcheck: ""
+      })
+    })
+      .then(function (response) {
+        return response.json().then(function (body) { return response.ok && body && body.success; });
+      })
+      .then(function (ok) {
+        if (ok) {
+          showMessageResult("Your message was sent", "Thank you. We will reply by email.", null);
+        } else {
+          showMessageResult("Your message was not sent", "Something went wrong. Please email us instead.", mailto);
+        }
+      })
+      .catch(function () {
+        showMessageResult("Your message was not sent", "Something went wrong. Please email us instead.", mailto);
+      })
+      .then(function () {
+        if (submitButton) submitButton.disabled = false;
+      });
+  }
+
+  /* ---------- lightbox ---------- */
+  function openLightbox(src, alt, caption) {
+    var image = document.getElementById("lightbox-image");
+    var cap = document.getElementById("lightbox-caption");
+    if (!lightboxDialog || !image || !src) return;
+    image.src = src;
+    image.alt = alt || "";
+    if (cap) cap.textContent = caption || "";
+    rememberFocus();
+    lightboxDialog.showModal();
+  }
+
+  /* ---------- start ---------- */
   renderHero();
   renderCatalogue();
   renderBundle();
+  fillMessageProducts();
+  fillShared();
 
   document.addEventListener("click", function (event) {
     var chip = event.target.closest("[data-colour]");
@@ -875,15 +1223,25 @@ var FEATURED_BUNDLE = {
       }
       return;
     }
+    var option = event.target.closest("[data-option]");
+    if (option) {
+      var optionCard = option.closest("[data-product]");
+      optionCard.querySelectorAll('[data-option="' + option.getAttribute("data-option") + '"]').forEach(function (button) {
+        button.setAttribute("aria-pressed", button === option ? "true" : "false");
+      });
+      var priceEl = optionCard.querySelector("[data-price-display]");
+      if (priceEl) priceEl.textContent = pounds(option.getAttribute("data-price"));
+      return;
+    }
     var thumb = event.target.closest("[data-gallery-src]");
     if (thumb) {
-      var card = thumb.closest("[data-product]");
-      var mainPhoto = card.querySelector("[data-main-photo]");
-      if (mainPhoto) {
-        mainPhoto.src = thumb.getAttribute("data-gallery-src");
-        mainPhoto.alt = thumb.getAttribute("data-gallery-alt") || "";
+      var galleryCard = thumb.closest("[data-product]");
+      var galleryPhoto = galleryCard.querySelector("[data-main-photo]");
+      if (galleryPhoto) {
+        galleryPhoto.src = thumb.getAttribute("data-gallery-src");
+        galleryPhoto.alt = thumb.getAttribute("data-gallery-alt") || "";
       }
-      card.querySelectorAll("[data-gallery-src]").forEach(function (button) {
+      galleryCard.querySelectorAll("[data-gallery-src]").forEach(function (button) {
         button.setAttribute("aria-pressed", button === thumb ? "true" : "false");
       });
       return;
@@ -910,7 +1268,6 @@ var FEATURED_BUNDLE = {
     });
   });
 
-  var lightboxDialog = document.getElementById("lightbox-dialog");
   [buyDialog, messageDialog, lightboxDialog].filter(Boolean).forEach(function (dialog) {
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) dialog.close();
@@ -918,27 +1275,39 @@ var FEATURED_BUNDLE = {
     dialog.addEventListener("close", function () {
       if (dialog === messageDialog) resetMessageForm();
       if (dialog === buyDialog) resetBuyForm();
-      if (restoreFocus && lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
     });
   });
 
   document.getElementById("buy-to-message").addEventListener("click", function () {
+    buyDialog.close();
     openMessage(aboutId);
   });
 
-  if (buyCheckout) {
-    buyCheckout.addEventListener("click", function () {
-      if (buyForm) buyForm.hidden = true;
-      if (buyResult) buyResult.hidden = false;
-      if (buyResultTitle && typeof buyResultTitle.focus === "function") buyResultTitle.focus();
-    });
-  }
+  if (buyCheckout) buyCheckout.addEventListener("click", checkout);
+
+  document.getElementById("sender-product").addEventListener("change", function (event) {
+    var value = event.target.value;
+    fillMessageColours(value, "");
+    refreshMailtoLink();
+  });
+  messageForm.addEventListener("input", refreshMailtoLink);
+  messageForm.addEventListener("change", refreshMailtoLink);
 
   messageForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    messageForm.reset();
-    messageForm.hidden = true;
-    messageResult.hidden = false;
-    resultTitle.focus();
+    var data = readMessage();
+    if (data.botcheck) return; // spam trap
+    if (WEB3FORMS_KEY) {
+      sendWithWeb3Forms(data);
+      return;
+    }
+    if (isLive()) {
+      var mailto = buildMailto(data);
+      showMessageResult("Your email is ready to send", "Your email app should open with your message ready. If it does not, use the link below.", mailto);
+      window.location.href = mailto;
+      return;
+    }
+    showMessageResult("Your message was not sent", "This is a demo, so nothing was stored or passed on.", null);
   });
 })();
