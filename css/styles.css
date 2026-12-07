@@ -1307,3 +1307,96 @@ textarea {
     height: 4px;
   }
 }
+
+/* ---------- round 6: shop options, logos, forms, static pages ---------- */
+[hidden] {
+  display: none !important;
+}
+.range-logo {
+  display: block;
+  width: auto;
+  max-width: min(100%, 220px);
+  height: auto;
+  margin: 0 0 0.6rem;
+  border: 2px solid var(--ink);
+}
+.option-label {
+  margin: 0.8rem 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.chips.options {
+  margin-bottom: 0.2rem;
+}
+.photo-note,
+.postage {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted, #5b5470);
+}
+.postage {
+  margin-top: -0.2rem;
+}
+select {
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0 0 0.8rem;
+  font-size: 0.95rem;
+}
+.footer-links a {
+  color: inherit;
+}
+.prose {
+  max-width: 44rem;
+  padding-bottom: 2.5rem;
+}
+.prose h1 {
+  margin-bottom: 0.4rem;
+}
+.prose h2 {
+  margin-top: 1.8rem;
+  font-size: 1.3rem;
+}
+.prose p,
+.prose li {
+  line-height: 1.55;
+}
+.prose .confirm-note {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px dashed var(--ink);
+  background: #fff6c7;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.back-link {
+  display: inline-block;
+  margin: 1.2rem 0 0.4rem;
+}
+.prose h1 {
+  max-width: none;
+}
+.prose h2 {
+  margin-bottom: 0.4rem;
+}
