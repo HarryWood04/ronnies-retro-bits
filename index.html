@@ -25,7 +25,7 @@
         <p class="wordmark" data-shop-name></p>
       </div>
     </div>
-    <p class="contact-line">Email <a href="mailto:retroprintz@icloud.com">retroprintz@icloud.com</a> or Facebook Messenger.</p>
+    <p class="contact-line">Email <a href="mailto:retroprintz@icloud.com" data-contact-email>retroprintz@icloud.com</a> or <span data-messenger>Facebook Messenger</span>.</p>
   </header>
 
   <nav class="nav wrap" aria-label="On this page">
@@ -82,7 +82,7 @@
       <p class="section-kicker">The shop</p>
       <h2 id="about-title">About</h2>
       <p class="section-intro">Designed in Glasgow by a retro fan, and made with <a href="https://hw3d.uk" target="_blank" rel="noopener noreferrer">HW3D<span class="vh"> (opens in a new tab)</span></a>. The covers, hubs and racks are 3D printed, then packed and posted from the UK.</p>
-      <p class="section-intro">You can also email <a href="mailto:retroprintz@icloud.com">retroprintz@icloud.com</a> or reach us on Facebook Messenger.</p>
+      <p class="section-intro">You can also email <a href="mailto:retroprintz@icloud.com" data-contact-email>retroprintz@icloud.com</a> or reach us on <span data-messenger>Facebook Messenger</span>.</p>
       <p class="section-intro">If you have a question about a colour, a fit or an order, use Message us beside any product, or <button type="button" class="text-link" data-message="general">send a message here</button>.</p>
     </section>
 
@@ -90,11 +90,13 @@
       <p class="section-kicker">Postage</p>
       <h2 id="delivery-title">Delivery and returns</h2>
       <p class="section-intro">Orders are packed carefully and sent with tracked postage from the UK, including international orders. If you need to return an item, message us and we will help you through it.</p>
+      <p class="section-intro">Read the full <a href="shipping.html">delivery and returns</a> page, or our <a href="privacy.html">privacy notice</a>.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
+      <p class="footer-links"><a href="shipping.html">Delivery &amp; returns</a> <a href="privacy.html">Privacy</a></p>
       <p class="disclaimer">These products are original designs. They are not official, and they are not endorsed by Commodore, Sinclair or Spectrum Next (SpecNext).</p>
     </div>
   </footer>
@@ -112,11 +114,12 @@
         <button type="button" class="btn primary" id="buy-checkout">Checkout</button>
         <button type="button" class="btn ghost" id="buy-to-message">Message us about this</button>
       </div>
-      <p class="dialog-note">Demo only — no payment is taken.</p>
+      <p class="dialog-note" data-demo-only>Demo only — no payment is taken.</p>
+      <p class="dialog-note" id="buy-live-note" hidden></p>
     </div>
     <div id="buy-result" class="result-box" hidden>
       <h3 tabindex="-1" id="buy-result-title">No order was placed</h3>
-      <p>This is a demo, so no payment was taken.</p>
+      <p id="buy-result-text">This is a demo, so no payment was taken.</p>
       <div class="dialog-actions">
         <button type="button" class="btn primary" data-close>Close</button>
       </div>
@@ -133,20 +136,35 @@
     <form id="message-form">
       <div class="stack">
         <label for="sender-name">Your name</label>
-        <input id="sender-name" type="text" autocomplete="name" maxlength="80">
+        <input id="sender-name" type="text" autocomplete="name" maxlength="80" required>
+      </div>
+      <div class="stack">
+        <label for="sender-email">Your email</label>
+        <input id="sender-email" type="email" autocomplete="email" maxlength="120" required>
+      </div>
+      <div class="stack">
+        <label for="sender-product">Product</label>
+        <select id="sender-product"></select>
+      </div>
+      <div class="stack" id="sender-colour-row" hidden>
+        <label for="sender-colour">Colour</label>
+        <select id="sender-colour"></select>
       </div>
       <div class="stack">
         <label for="sender-note">Your message</label>
-        <textarea id="sender-note" maxlength="600" placeholder="A question about a colour, a fit, or an order"></textarea>
+        <textarea id="sender-note" maxlength="600" required placeholder="A question about a colour, a fit, or an order"></textarea>
       </div>
+      <p class="hp" aria-hidden="true"><label>Leave this box empty <input id="sender-botcheck" type="checkbox" tabindex="-1" autocomplete="off"></label></p>
       <div class="form-actions">
-        <button type="submit" class="btn primary">Send</button>
+        <button type="submit" class="btn primary" id="message-submit">Send</button>
       </div>
-      <p class="dialog-note">Demo only — your message is not sent.</p>
+      <p class="dialog-note" data-demo-only>Demo only — your message is not sent.</p>
+      <p class="dialog-note">Prefer email? <a id="message-mailto" href="mailto:retroprintz@icloud.com">Open an email to us</a>, or use <span data-messenger>Facebook Messenger</span>. We use your details only to reply; see the <a href="privacy.html">privacy notice</a>.</p>
     </form>
     <div id="message-result" class="result-box" hidden>
       <h3 tabindex="-1" id="result-title">Your message was not sent</h3>
-      <p>This is a demo, so nothing was stored or passed on.</p>
+      <p id="result-text">This is a demo, so nothing was stored or passed on.</p>
+      <p><a id="result-mailto" href="mailto:retroprintz@icloud.com" hidden>Open an email to us</a></p>
       <div class="dialog-actions">
         <button type="button" class="btn primary" data-close>Close</button>
       </div>
