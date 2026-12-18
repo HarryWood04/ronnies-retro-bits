@@ -1400,3 +1400,27 @@ select {
 .prose h2 {
   margin-bottom: 0.4rem;
 }
+
+/* ---------- HW3D collaboration branding ---------- */
+.collab-line {
+  margin-top: 1rem;
+  max-width: 42rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--ink);
+  background: var(--paper-2, #fff);
+  font-weight: 700;
+}
+.callout.collab {
+  margin: 0.6rem 0 1rem;
+}
+.callout.collab h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+.callout.collab p + p {
+  margin-top: 0.6rem;
+}
+.collab-footer {
+  font-size: 0.95rem;
+}
