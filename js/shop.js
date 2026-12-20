@@ -27,7 +27,8 @@ var STRIPE_LINKS = {
   "microdrive": "",
   "microdrive-2": "",
   "the-tape": "",
-  "rom-cartridge": ""
+  "rom-cartridge": "",
+  "the-drive": ""
 };
 
 /** Web3Forms access key for enquiries. Empty = no form posting. */
@@ -232,6 +233,12 @@ var PRODUCTS = [
   {
     id: "microdrive-2",
     platform: "spectrum",
+    image: "images/microdrive-2-1.jpg",
+    imageAlt: "The Microdrive 2 sitting on top of the retro display, under purple lighting",
+    gallery: [
+      { src: "images/microdrive-2-1.jpg", alt: "The Microdrive 2 sitting on top of the retro display, under purple lighting" },
+      { src: "images/microdrive-2-2.jpg", alt: "The Microdrive 2 with its cartridge slot open, resting on Ultimate Play the Game artwork" }
+    ],
     name: "The Microdrive 2",
     price: 65,
     summary: "Retro Microdrive-style device.",
@@ -246,13 +253,18 @@ var PRODUCTS = [
   {
     id: "the-tape",
     platform: "spectrum",
-    name: "The Tape",
-    price: 22,
-    summary: "Cassette-shaped 8GB USB drive.",
-    points: [
-      "Shaped like a cassette",
-      "8GB of USB storage"
+    image: "images/the-tape-1.jpg",
+    imageAlt: "The Tape, a cassette-shaped USB drive with a blue lanyard, on a black background",
+    gallery: [
+      { src: "images/the-tape-1.jpg", alt: "The Tape, a cassette-shaped USB drive with a blue lanyard, on a black background" },
+      { src: "images/the-tape-2.jpg", alt: "The Tape with its blue lanyard laid out on a wooden table" },
+      { src: "images/the-tape-3.jpg", alt: "The Tape in a brown and black finish, with a blue lanyard, on a dark surface" },
+      { src: "images/the-tape-4.jpg", alt: "The Tape with a green lanyard, shown with coins for scale" },
+      { src: "images/the-tape-5.jpg", alt: "The Tape lying flat with a green lanyard and coins for scale" }
     ],
+    name: "The Tape",
+    price: 18,
+    summary: "8GB USB storage with LED activity light",
     art: "tape",
     printed: "3D-printed shell",
     swatch: "#d7ecf4"
@@ -260,6 +272,12 @@ var PRODUCTS = [
   {
     id: "rom-cartridge",
     platform: "spectrum",
+    image: "images/rom-cartridge-1.jpg",
+    imageAlt: "Two ROM Cartridge USB drives, one Manic Miner and one with a 32GB stick",
+    gallery: [
+      { src: "images/rom-cartridge-1.jpg", alt: "Two ROM Cartridge USB drives, one Manic Miner and one with a 32GB stick" },
+      { src: "images/rom-cartridge-2.jpg", alt: "A ROM Cartridge USB drive from the side, with a silver USB plug" }
+    ],
     name: "ROM Cartridge USB",
     price: 24,
     summary: "Cartridge-shaped 32GB USB drive.",
@@ -270,6 +288,18 @@ var PRODUCTS = [
     art: "cart",
     printed: "3D-printed shell",
     swatch: "#3a2e86"
+  },
+  {
+    id: "the-drive",
+    platform: "spectrum",
+    image: "images/the-drive.jpg",
+    imageAlt: "The Drive, a microdrive-style USB drive with a green lanyard, resting on a ZX Spectrum keyboard",
+    name: "The Drive",
+    price: 15,
+    summary: "8GB USB storage with LED activity light",
+    art: "microdrive",
+    printed: "3D-printed shell",
+    swatch: "#1a1724"
   },
   {
     id: "comrack",
@@ -858,8 +888,9 @@ var FEATURED_BUNDLE = {
 
   var RANGES = [
     {
-      id: "next", title: "Spectrum Next", htmlId: "spectrum-next",
+      id: "next", title: "Spectrum Next Accessories", htmlId: "spectrum-next",
       intro: "Covers, a hub, racks, SD cassettes and a storage box made to sit with the ZX Spectrum Next.",
+      note: "Disclaimer - these accessories are not in any way commissioned or associated with the SpecNext team or branding, and it is a completely independent retro fan based project.",
       logo: { src: "images/sinclair-next-logo.jpg", alt: "Sinclair ZX Spectrum Next", width: 258, height: 65 }
     },
     {
@@ -892,6 +923,7 @@ var FEATURED_BUNDLE = {
         logo +
         '<h3 class="range-title" id="' + esc(sectionId) + '-title">' + esc(range.title) + "</h3>" +
         '<p class="section-intro">' + esc(range.intro) + "</p>" +
+        (range.note ? '<p class="section-intro range-note">' + esc(range.note) + "</p>" : "") +
         '<div class="grid">' + grid + "</div>" +
         bundle +
         "</section>"
