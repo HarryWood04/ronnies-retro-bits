@@ -28,7 +28,11 @@ var STRIPE_LINKS = {
   "microdrive-2": "",
   "the-tape": "",
   "rom-cartridge": "",
-  "the-drive": ""
+  "the-drive": "",
+  "bundle-drive-tape": "",            // The Drive & Tape USB Duo
+  "bundle-storage-trio": "",          // The Spectrum Storage Trio
+  "bundle-microdrive-rom": "",        // Microdrive 2 & ROM Cart Pack
+  "bundle-c64-desk": ""               // C64 Full Desk Setup
 };
 
 /** Web3Forms access key for enquiries. Empty = no form posting. */
@@ -446,6 +450,14 @@ var FEATURED_BUNDLE = {
   blurb: "ComCover 64 and the ComHub 64, often chosen together."
 };
 
+/** Discounted bundles shown in "Bought together & save". Prices are whole pounds. */
+var BUNDLES = [
+  { id: "bundle-drive-tape", title: "The Drive & Tape USB Duo", productIds: ["the-drive", "the-tape"], price: 29 },
+  { id: "bundle-storage-trio", title: "The Spectrum Storage Trio", productIds: ["the-drive", "the-tape", "rom-cartridge"], price: 50 },
+  { id: "bundle-microdrive-rom", title: "Microdrive 2 & ROM Cart Pack", productIds: ["microdrive-2", "rom-cartridge"], price: 80 },
+  { id: "bundle-c64-desk", title: "C64 Full Desk Setup", productIds: ["comcover", "comhub", "comrack"], price: 85 }
+];
+
 (function () {
   "use strict";
 
@@ -752,9 +764,10 @@ var FEATURED_BUNDLE = {
       return '<div class="art">' + artMarkup(product.art) + "</div>";
     }
     var main =
-      '<div class="photo">' +
+      '<button type="button" class="photo photo-zoom" data-photo-open="' + esc(product.id) + '" aria-label="Enlarge photo of ' + esc(product.name) + '">' +
       '<img src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '" width="1000" height="750" loading="lazy" decoding="async" data-main-photo>' +
-      "</div>";
+      '<span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Enlarge</span>' +
+      "</button>";
     if (gallery.length > 1) {
       var thumbs = gallery.map(function (item, index) {
         return (
@@ -931,6 +944,59 @@ var FEATURED_BUNDLE = {
     }).join("");
   }
 
+  function findBundle(id) {
+    for (var i = 0; i < BUNDLES.length; i += 1) {
+      if (BUNDLES[i].id === id) return BUNDLES[i];
+    }
+    return null;
+  }
+
+  function bundleParts(bundle) {
+    return bundle.productIds.map(findProduct).filter(Boolean);
+  }
+
+  function bundleRrp(bundle) {
+    return bundleParts(bundle).reduce(function (sum, item) { return sum + Number(item.price || 0); }, 0);
+  }
+
+  function joinNames(items) {
+    var names = items.map(function (item) { return item.name; });
+    if (names.length < 2) return names.join("");
+    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+
+  function renderBundles() {
+    var root = document.getElementById("bundles-root");
+    if (!root) return;
+    root.innerHTML = BUNDLES.map(function (bundle) {
+      var items = bundleParts(bundle);
+      if (items.length < 2) return "";
+      var rrp = bundleRrp(bundle);
+      var save = rrp - bundle.price;
+      var pics = items.filter(function (item) { return item.image; }).map(function (item) {
+        return '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" decoding="async">';
+      }).join("");
+      return (
+        '<article class="panel bundle-card" data-bundle="' + esc(bundle.id) + '">' +
+        (pics ? '<div class="bundle-pics" aria-hidden="true">' + pics + "</div>" : "") +
+        '<div class="bundle-head"><h3>' + esc(bundle.title) + "</h3>" +
+        (save > 0 ? '<span class="badge save">Save ' + pounds(save) + "</span>" : "") + "</div>" +
+        '<ul class="bundle-list">' +
+        items.map(function (item) {
+          return '<li><a href="#product-' + esc(item.id) + '">' + esc(item.name) + "</a><span>" + pounds(item.price) + "</span></li>";
+        }).join("") +
+        "</ul>" +
+        '<p class="bundle-price">' +
+        (save > 0 ? '<s class="rrp"><span class="vh">Bought separately: </span>' + pounds(rrp) + "</s> " : "") +
+        '<span class="price">' + pounds(bundle.price) + "</span></p>" +
+        '<div class="actions">' +
+        '<button type="button" class="btn primary" data-buy="' + esc(bundle.id) + '">Buy now<span class="vh">: ' + esc(bundle.title) + "</span></button>" +
+        '<button type="button" class="btn ghost" data-message="' + esc(bundle.id) + '">Message us<span class="vh"> about ' + esc(bundle.title) + "</span></button>" +
+        "</div></article>"
+      );
+    }).join("");
+  }
+
   function renderBundle() {
     var slot = document.getElementById("bundle-slot");
     var items = bundleItems();
@@ -960,6 +1026,8 @@ var FEATURED_BUNDLE = {
     var alt = "";
     if (id === "bundle") {
       product = bundleItems().filter(function (item) { return item.image; })[0] || null;
+    } else if (findBundle(id)) {
+      product = bundleParts(findBundle(id)).filter(function (item) { return item.image; })[0] || null;
     } else {
       product = findProduct(id);
     }
@@ -1012,6 +1080,16 @@ var FEATURED_BUNDLE = {
       link = safeUrl(STRIPE_LINKS.bundle);
       reference = "bundle";
       hasColours = items.some(function (item) { return item.colours && item.colours.length; });
+    } else if (findBundle(id)) {
+      var deal = findBundle(id);
+      var dealItems = bundleParts(deal);
+      var dealSave = bundleRrp(deal) - deal.price;
+      buyTitle.textContent = deal.title;
+      buyDetail.textContent = joinNames(dealItems) + ". Bought separately " + pounds(bundleRrp(deal)) +
+        ". Bundle price " + pounds(deal.price) + (dealSave > 0 ? ", saving " + pounds(dealSave) : "") + ".";
+      link = safeUrl(STRIPE_LINKS[id]);
+      reference = id;
+      hasColours = dealItems.some(function (item) { return item.colours && item.colours.length; });
     } else {
       var product = findProduct(id);
       if (!product || product.comingSoon) return;
@@ -1072,6 +1150,8 @@ var FEATURED_BUNDLE = {
   function productLabel(id) {
     if (id === "general") return "General question";
     if (id === "bundle") return "Cover and hub (ComCover 64 + ComHub 64)";
+    var namedBundle = findBundle(id);
+    if (namedBundle) return namedBundle.title + " (" + joinNames(bundleParts(namedBundle)) + ")";
     var product = findProduct(id);
     return product ? product.name : "General question";
   }
@@ -1080,7 +1160,10 @@ var FEATURED_BUNDLE = {
     var select = document.getElementById("sender-product");
     if (!select) return;
     var html = '<option value="general">General question</option>' +
-      '<option value="bundle">' + esc(productLabel("bundle")) + "</option>";
+      '<option value="bundle">' + esc(productLabel("bundle")) + "</option>" +
+      BUNDLES.map(function (bundle) {
+        return '<option value="' + esc(bundle.id) + '">' + esc(bundle.title) + "</option>";
+      }).join("");
     RANGES.forEach(function (range) {
       var items = PRODUCTS.filter(function (product) { return product.platform === range.id; });
       if (!items.length) return;
@@ -1147,7 +1230,7 @@ var FEATURED_BUNDLE = {
     fillMessageColours(select.value, select.value === "general" || select.value === "bundle" ? "" : selectedColour(select.value));
     if (select.value === "general") {
       messageContext.textContent = "A general question about the shop.";
-    } else if (select.value === "bundle") {
+    } else if (select.value === "bundle" || findBundle(select.value)) {
       messageContext.textContent = "About the cover and hub pair.";
     } else {
       messageContext.textContent = "About: " + productLabel(select.value) + ".";
@@ -1228,10 +1311,123 @@ var FEATURED_BUNDLE = {
     lightboxDialog.showModal();
   }
 
+  /* ---------- product photo lightbox ---------- */
+  var photoLightbox = document.getElementById("photo-lightbox");
+  var plState = { photos: [], index: 0, card: null, name: "" };
+
+  function cardPhotos(card, product) {
+    var main = card.querySelector("[data-main-photo]");
+    var current = main ? main.getAttribute("src") : "";
+    var photos = (product.gallery || []).filter(function (item) { return item && item.src; }).map(function (item) {
+      return { src: item.src, alt: item.alt || product.name };
+    });
+    if (photos.length < 2) {
+      var colourPhotos = (product.colours || []).filter(function (colour) { return colour.image; }).map(function (colour) {
+        return { src: colour.image, alt: colour.imageAlt || product.name };
+      });
+      if (colourPhotos.length > 1) photos = colourPhotos;
+    }
+    var index = -1;
+    photos.forEach(function (photo, i) { if (photo.src === current) index = i; });
+    if (index === -1) {
+      photos = [{ src: current, alt: main ? main.getAttribute("alt") || product.name : product.name }];
+      index = 0;
+    }
+    return { photos: photos, index: index };
+  }
+
+  function showLightboxPhoto() {
+    var photo = plState.photos[plState.index];
+    var image = document.getElementById("photo-lightbox-image");
+    var title = document.getElementById("photo-lightbox-title");
+    var many = plState.photos.length > 1;
+    image.src = photo.src;
+    image.alt = photo.alt || plState.name;
+    title.textContent = many ? plState.name + " \u2014 " + (plState.index + 1) + " / " + plState.photos.length : plState.name;
+    photoLightbox.querySelectorAll("[data-pl-step]").forEach(function (button) { button.hidden = !many; });
+    var thumbs = document.getElementById("photo-lightbox-thumbs");
+    thumbs.hidden = !many;
+    thumbs.querySelectorAll("[data-pl-index]").forEach(function (button) {
+      var on = Number(button.getAttribute("data-pl-index")) === plState.index;
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    // Keep the card photo in step with the lightbox.
+    var card = plState.card;
+    if (card) {
+      var mainPhoto = card.querySelector("[data-main-photo]");
+      if (mainPhoto) {
+        mainPhoto.src = photo.src;
+        mainPhoto.alt = photo.alt || plState.name;
+      }
+      card.querySelectorAll("[data-gallery-src]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-gallery-src") === photo.src ? "true" : "false");
+      });
+    }
+  }
+
+  function openPhotoLightbox(button) {
+    var card = button.closest("[data-product]");
+    var product = card ? findProduct(card.getAttribute("data-product")) : null;
+    if (!photoLightbox || !product || !card.querySelector("[data-main-photo]")) return;
+    var set = cardPhotos(card, product);
+    plState = { photos: set.photos, index: set.index, card: card, name: product.name };
+    var thumbs = document.getElementById("photo-lightbox-thumbs");
+    thumbs.innerHTML = set.photos.map(function (photo, i) {
+      return '<button type="button" class="pl-thumb" data-pl-index="' + i + '" aria-label="Photo ' + (i + 1) + " of " + set.photos.length + '">' +
+        '<img src="' + esc(photo.src) + '" alt="" loading="lazy" decoding="async"></button>';
+    }).join("");
+    showLightboxPhoto();
+    rememberFocus();
+    photoLightbox.showModal();
+    photoLightbox.querySelector(".pl-close").focus();
+  }
+
+  function stepLightbox(step) {
+    var n = plState.photos.length;
+    if (n < 2) return;
+    plState.index = (plState.index + step + n) % n;
+    showLightboxPhoto();
+  }
+
+  if (photoLightbox) {
+    photoLightbox.addEventListener("click", function (event) {
+      var step = event.target.closest("[data-pl-step]");
+      if (step) {
+        stepLightbox(Number(step.getAttribute("data-pl-step")));
+        return;
+      }
+      var pick = event.target.closest("[data-pl-index]");
+      if (pick) {
+        plState.index = Number(pick.getAttribute("data-pl-index"));
+        showLightboxPhoto();
+        return;
+      }
+      if (event.target === photoLightbox || event.target.classList.contains("pl-stage")) photoLightbox.close();
+    });
+    photoLightbox.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") { event.preventDefault(); stepLightbox(1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); stepLightbox(-1); }
+    });
+    photoLightbox.addEventListener("close", function () {
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    });
+    var touchX = null;
+    photoLightbox.addEventListener("touchstart", function (event) {
+      touchX = event.touches.length === 1 ? event.touches[0].clientX : null;
+    }, { passive: true });
+    photoLightbox.addEventListener("touchend", function (event) {
+      if (touchX == null) return;
+      var dx = event.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
   /* ---------- start ---------- */
   renderHero();
   renderCatalogue();
   renderBundle();
+  renderBundles();
   fillMessageProducts();
   fillShared();
 
@@ -1276,6 +1472,11 @@ var FEATURED_BUNDLE = {
       galleryCard.querySelectorAll("[data-gallery-src]").forEach(function (button) {
         button.setAttribute("aria-pressed", button === thumb ? "true" : "false");
       });
+      return;
+    }
+    var photoOpen = event.target.closest("[data-photo-open]");
+    if (photoOpen) {
+      openPhotoLightbox(photoOpen);
       return;
     }
     var light = event.target.closest("[data-lightbox]");
