@@ -34,6 +34,7 @@
     <a href="#n-go">N-GO</a>
     <a href="#spectrum">ZX Spectrum</a>
     <a href="#commodore">Commodore</a>
+    <a href="#bundles">Bundles</a>
     <a href="#about">About</a>
     <a href="#delivery">Delivery</a>
   </nav>
@@ -72,11 +73,20 @@
         <a href="#n-go">N-GO</a>
         <a href="#spectrum">ZX Spectrum</a>
         <a href="#commodore">Commodore</a>
+        <a href="#bundles">Bundles</a>
       </nav>
       <div id="catalogue-root"></div>
       <noscript>
         <p class="section-intro">JavaScript is off, so the catalogue cannot be drawn. This is a concept site, and it takes no payment.</p>
       </noscript>
+    </section>
+
+    <section class="wrap" id="bundles" aria-labelledby="bundles-title">
+      <p class="section-kicker">Save on a set</p>
+      <h2 id="bundles-title">Bought together &amp; save</h2>
+      <p class="section-intro">Pick a bundle and save against buying each item on its own.</p>
+      <div class="bundle-grid" id="bundles-root"></div>
+      <p class="photo-note bundle-confirm">Bundle prices are ready for Ronnie to confirm.</p>
     </section>
 
     <section class="wrap" id="about" aria-labelledby="about-title">
@@ -190,6 +200,19 @@
       <img id="lightbox-image" alt="">
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
+  </dialog>
+
+  <dialog id="photo-lightbox" class="photo-lightbox" aria-labelledby="photo-lightbox-title">
+    <div class="pl-bar">
+      <p class="pl-title" id="photo-lightbox-title"></p>
+      <button type="button" class="pl-close" data-close aria-label="Close photo"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="pl-stage">
+      <button type="button" class="pl-nav pl-prev" data-pl-step="-1" aria-label="Previous photo"><span aria-hidden="true">&#8249;</span></button>
+      <img id="photo-lightbox-image" alt="">
+      <button type="button" class="pl-nav pl-next" data-pl-step="1" aria-label="Next photo"><span aria-hidden="true">&#8250;</span></button>
+    </div>
+    <div class="pl-thumbs" id="photo-lightbox-thumbs" role="group" aria-label="Photos"></div>
   </dialog>
 
   <script src="js/shop.js"></script>
